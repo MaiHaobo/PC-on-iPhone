@@ -73,15 +73,28 @@ NS_ASSUME_NONNULL_BEGIN
 
 NS_ASSUME_NONNULL_END
 
+/// The screen that actually hosts `view`, never `UIScreen.mainScreen`.
+/// On a two-display device such as iPhone Duo, `mainScreen` is ambiguous and
+/// deprecated: touch coordinates scaled against the wrong screen's
+/// nativeScale land in the wrong place when the window moves between the
+/// inner and outer display. Always resolve through the view's own window.
+static inline UIScreen * _Nullable UTMViewScreen(UIView * _Nonnull view) {
+    UIScreen *screen = view.window.screen;
+    if (!screen) {
+        // No window yet (e.g. mid-transition). Any connected screen has the
+        // same nativeScale family, so pick one deterministically rather than
+        // consulting the deprecated mainScreen.
+        screen = [[UIScreen screens] firstObject];
+    }
+    return screen;
+}
+
 static inline CGFloat CGPointToPixel(UIView * _Nonnull view, CGFloat point) {
 #if defined(TARGET_OS_VISION) && TARGET_OS_VISION
     return point * 2.0;
 #else
-    UIScreen *screen = view.window.screen;
-    if (!screen) {
-        screen = [UIScreen mainScreen];
-    }
-    return point * screen.nativeScale;
+    UIScreen *screen = UTMViewScreen(view);
+    return point * (screen ? screen.nativeScale : 1.0);
 #endif
 }
 
@@ -89,10 +102,7 @@ static inline CGFloat CGPixelToPoint(UIView * _Nonnull view, CGFloat pixel) {
 #if defined(TARGET_OS_VISION) && TARGET_OS_VISION
     return pixel / 2.0;
 #else
-    UIScreen *screen = view.window.screen;
-    if (!screen) {
-        screen = [UIScreen mainScreen];
-    }
-    return pixel / screen.nativeScale;
+    UIScreen *screen = UTMViewScreen(view);
+    return pixel / (screen ? screen.nativeScale : 1.0);
 #endif
 }

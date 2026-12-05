@@ -104,16 +104,17 @@ import SwiftUI
 
 // MARK: - Layout terminal
 extension VMDisplayTerminalViewController {
-    // This prevents curved edge from cutting off the content
+    // This prevents curved edge from cutting off the content.
+    // Use size classes rather than userInterfaceIdiom: on iPhone Duo the inner
+    // display is regular in both dimensions (like iPad) while the outer one is
+    // compact, and the idiom stays `.phone` on both. Resolve the window through
+    // this view itself — `connectedScenes.first` picks an arbitrary scene when
+    // more than one is connected (e.g. an external display / Duo inner screen).
     var additionalTopPadding: CGFloat {
-        if UIDevice.current.userInterfaceIdiom == .pad {
-            let scenes = UIApplication.shared.connectedScenes
-            let windowScene = scenes.first as? UIWindowScene
-            guard let window = windowScene?.windows.first else { return 0 }
-            return window.safeAreaInsets.bottom
-        } else {
-            return 0
-        }
+        let regularBoth = traitCollection.horizontalSizeClass == .regular &&
+                          traitCollection.verticalSizeClass == .regular
+        guard regularBoth, let window = view.window else { return 0 }
+        return window.safeAreaInsets.bottom
     }
 
     func setupKeyboardMonitor ()
