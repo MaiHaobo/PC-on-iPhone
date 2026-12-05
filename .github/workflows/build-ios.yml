@@ -30,14 +30,19 @@ permissions:
   contents: write
 
 env:
-  # macOS 26 image, which ships Xcode 26.6 (Build 17F113) as the default at
-  # /Applications/Xcode_26.6.app; /Applications/Xcode.app symlinks to it.
+  # `xcode-27` image (arm64, macOS 27). Xcode 27.1 (Build 27A9275) is the
+  # default at /Applications/Xcode_27.1.app, symlinked from /Applications/Xcode.app,
+  # and ships the iOS 27.1 SDK — required for the full iPhone Duo layout APIs
+  # (which are gated behind `compiler(>=6.4)` in the sources).
   #
-  # Xcode 27 was tried first (via the `xcode-27` preview image) and could not
-  # build WebKit's ANGLE with `xcodebuild archive` — it failed with exit code
-  # 65 inside build_angle(). ANGLE is upstream-verified against the Xcode 26
-  # line, so this workflow targets that instead.
-  RUNNER_IMAGE: macos-26
+  # History: this used to be `macos-26` (Xcode 26.6). An earlier attempt with
+  # the `xcode-27` *preview* image (Xcode 27.0) could not build WebKit's ANGLE
+  # (`xcodebuild archive`, exit 65 in build_angle()). Two things make that
+  # moot now: (1) the sysroot cache key does not include the Xcode version, so
+  # a cached sysroot is reused and ANGLE is not rebuilt; (2) 27.1 is GA and the
+  # default on this image. If a clean sysroot rebuild is forced and ANGLE fails
+  # again, switch RUNNER_IMAGE back to macos-26 as the known-good fallback.
+  RUNNER_IMAGE: xcode-27
   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 60
 
 jobs:
