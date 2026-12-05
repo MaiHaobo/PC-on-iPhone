@@ -28,6 +28,11 @@ import SwiftUI
 @available(iOS 16, *)
 struct VMMainTabView: View {
     @EnvironmentObject private var data: UTMData
+    /// The size class as the system computed it for this view. The TabView
+    /// below overrides it to compact so the bar stays pinned to the bottom
+    /// edge in landscape; each tab's content gets the original value back so
+    /// regular-width layouts (wider settings panes, list columns) still work.
+    @Environment(\.horizontalSizeClass) private var originalSizeClass
 
     private enum Tab: Hashable {
         case virtualMachines
@@ -45,6 +50,7 @@ struct VMMainTabView: View {
         TabView(selection: tabSelection) {
             VMNavigationListView()
                 .environment(\.isInTabBar, true)
+                .environment(\.horizontalSizeClass, originalSizeClass)
                 .tabItem {
                     Label("Virtual Machines", systemImage: "desktopcomputer")
                 }
@@ -60,12 +66,19 @@ struct VMMainTabView: View {
 
             #if !WITH_REMOTE
             UTMSettingsView(isPresentedAsSheet: false)
+                .environment(\.horizontalSizeClass, originalSizeClass)
                 .tabItem {
                     Label("Settings", systemImage: "gearshape")
                 }
                 .tag(Tab.settings)
             #endif
         }
+        // iOS 26 floats the tab bar to the top edge whenever the width is
+        // regular, which is what an iPhone hits in landscape. The bar is the
+        // app's primary navigation and belongs at the bottom where the thumb
+        // reaches it, so the TabView is pinned to compact width; the tabs'
+        // content above is restored to the real size class.
+        .environment(\.horizontalSizeClass, .compact)
         .sheet(isPresented: $createSheetPresented) {
             VMWizardView()
         }
