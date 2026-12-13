@@ -23,7 +23,7 @@ PC on iPhone 作为 UTM 的优化版，适用于 iOS 的全功能系统模拟器
 - 文本终端模式
 - USB 设备直通
 - 基于 QEMU TCG 的 JIT 加速
-- 采用最新 API，为 iOS 11+ 从头设计的前端
+- 基于 SwiftUI 的前端，最低支持 iOS 15+
 - 直接在设备上创建、管理与运行虚拟机
 - 直接在设备上管理PC on iPhone 的缓存和虚拟机缓存
 
@@ -51,9 +51,12 @@ open UTM.xcodeproj
 
 | 项 | 要求 |
 | --- | --- |
-| Xcode | 完整工具链（含命令行工具） |
+| Xcode | 27.1（含 iOS SDK 27.1 和命令行工具） |
 | 主机依赖 | `glib-utils`（`glib-mkenums`、`glib-compile-resources` 需在 `$PATH` 中） |
-| 部署目标 | iOS 26.0（见 `Build.xcconfig`） |
+| 部署目标 | iOS 15.0（主应用；见 `UTM.xcodeproj`）。iOS 26+ 才支持通过辅助扩展运行 `qemu-img` 等工具。 |
+
+GitHub Actions 构建需要配置自托管 macOS runner，并设置仓库变量
+`IS_SELF_HOSTED_RUNNER=true` 和 `HOST_XCODE_PATH`（指向已安装的 Xcode 27.1）。
 
 > ⚠️ `scripts/build_dependencies.sh` 按需从上游拉取依赖，**不会**从本仓库读取。首次构建耗时较长，需稳定网络。
 
