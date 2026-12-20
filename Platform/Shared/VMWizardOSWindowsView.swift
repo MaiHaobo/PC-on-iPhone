@@ -22,7 +22,6 @@ struct VMWizardOSWindowsView: View {
 
     var body: some View {
         VMWizardContent("Windows", page: .windowsBoot) {
-            #if !WITH_QEMU_TCI
             Section {
                 Toggle("Install Windows 10 or higher", isOn: $wizardState.isWindows10OrHigher)
                     .onChange(of: wizardState.isWindows10OrHigher) { newValue in
@@ -52,7 +51,6 @@ struct VMWizardOSWindowsView: View {
             } footer: {
                 Text("Modern Windows requires UEFI and a TPM, which the wizard enables for you.")
             }
-            #endif
 
             Section {
                 if wizardState.legacyHardware {
@@ -112,9 +110,6 @@ struct VMWizardOSWindowsView: View {
                       onCompletion: processImage)
         .onAppear {
             wizardState.bootDevice = .cd
-            #if WITH_QEMU_TCI
-            wizardState.legacyHardware = true
-            #endif
             if wizardState.legacyHardware {
                 wizardState.isWindows10OrHigher = false
                 wizardState.isGuestToolsInstallRequested = false

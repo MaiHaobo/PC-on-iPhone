@@ -95,11 +95,7 @@ class UTMReleaseHelper: ObservableObject {
                 let platform = nsString.substring(with: range)
                 let description = nsString.substring(from: match.range.location + match.range.length)
                 #if os(iOS) || os(visionOS)
-                #if WITH_QEMU_TCI
-                if platform == "iOS SE" {
-                    currentSection.body.append(description)
-                }
-                #elseif WITH_REMOTE
+                #if WITH_REMOTE
                 if platform == "iOS Remote" {
                     currentSection.body.append(description)
                 }
@@ -109,7 +105,7 @@ class UTMReleaseHelper: ObservableObject {
                     currentSection.body.append(description)
                 }
                 #endif
-                if platform != "iOS SE" && platform.hasPrefix("iOS") {
+                if platform.hasPrefix("iOS") {
                     // should we also parse versions?
                     currentSection.body.append(description)
                 }

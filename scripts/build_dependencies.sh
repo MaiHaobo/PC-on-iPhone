@@ -48,7 +48,7 @@ version_check() {
 usage () {
     echo "Usage: [VARIABLE...] $(basename $0) [-p platform] [-a architecture] [-q qemu_path] [-d] [-r] [-x]"
     echo ""
-    echo "  -p platform      Target platform. Default ios. [ios|ios_simulator|ios-tci|ios_simulator-tci|macos|visionos|visionos_simulator]"
+    echo "  -p platform      Target platform. Default ios. [ios|ios_simulator|macos|visionos|visionos_simulator]"
     echo "  -a architecture  Target architecture. Default arm64. [armv7|armv7s|arm64|i386|x86_64]"
     echo "  -q qemu_path     Do not download QEMU, use qemu_path instead."
     echo "  -d, --download   Force re-download of source even if already downloaded."
@@ -211,10 +211,8 @@ download_all () {
     download $ZSTD_SRC
     download $SLIRP_SRC
     download $QEMU_SRC
-    if [ -z "$SKIP_USB_BUILD" ]; then
-        download $USB_SRC
-        download $USBREDIR_SRC
-    fi
+    download $USB_SRC
+    download $USBREDIR_SRC
     clone $WEBKIT_REPO $WEBKIT_COMMIT "$WEBKIT_SUBDIRS"
     clone $EPOXY_REPO $EPOXY_COMMIT
     clone $VULKAN_LOADER_REPO $VULKAN_LOADER_COMMIT
@@ -532,7 +530,7 @@ build_openssl() {
         ;;
     esac
     case $PLATFORM in
-    ios | ios-tci )
+    ios )
         case $ARCH in
         armv7 | armv7s )
             OPENSSL_CROSS=iphoneos-cross
@@ -781,10 +779,8 @@ build_qemu_dependencies () {
     meson_build $SPICE_SERVER_SRC -Dlz4=false -Dsasl=false
     meson_darwin_build $SLIRP_SRC
     # USB support
-    if [ -z "$SKIP_USB_BUILD" ]; then
-        build $USB_SRC
-        meson_build $USBREDIR_SRC
-    fi
+    build $USB_SRC
+    meson_build $USBREDIR_SRC
     # GPU support
     build_angle
     meson_build $EPOXY_REPO -Dtests=false -Dglx=no -Degl=yes
@@ -1044,21 +1040,8 @@ ios* | visionos* )
         PLATFORM_FAMILY_PREFIX="visionOS"
         ;;
     esac
-    case $PLATFORM in
-    *-tci )
-        if [ "$ARCH" == "arm64" ]; then
-            TCI_BUILD_FLAGS="--enable-tcg-threaded-interpreter --target-list=aarch64-softmmu,i386-softmmu,ppc-softmmu,ppc64-softmmu,riscv64-softmmu,x86_64-softmmu,m68k-softmmu --extra-cflags=-Wno-unused-command-line-argument --extra-ldflags=-Wl,-no_deduplicate --extra-ldflags=-Wl,-random_uuid --extra-ldflags=-Wl,-no_compact_unwind"
-        else
-            TCI_BUILD_FLAGS="--enable-tcg-interpreter"
-        fi
-        PLATFORM_FAMILY_NAME="$PLATFORM_FAMILY_PREFIX-TCI"
-        SKIP_USB_BUILD=1
-        ;;
-    * )
-        PLATFORM_FAMILY_NAME="$PLATFORM_FAMILY_PREFIX"
-        ;;
-    esac
-    QEMU_PLATFORM_BUILD_FLAGS="--enable-shared-lib --disable-cocoa --disable-sdl --disable-coreaudio --disable-slirp-smbd --enable-ucontext --with-coroutine=libucontext $HVF_FLAGS $TCI_BUILD_FLAGS"
+    PLATFORM_FAMILY_NAME="$PLATFORM_FAMILY_PREFIX"
+    QEMU_PLATFORM_BUILD_FLAGS="--enable-shared-lib --disable-cocoa --disable-sdl --disable-coreaudio --disable-slirp-smbd --enable-ucontext --with-coroutine=libucontext $HVF_FLAGS"
     ;;
 macos )
     if [ -z "$SDKMINVER" ]; then

@@ -74,15 +74,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # ios       — JIT sysroot for the main app
-        # ios-tci   — threaded-interpreter QEMU for UTM SE, which bundles
-        #             sysroot-iOS-TCI-arm64/share/qemu (see PLATFORM_SUFFIX
-        #             = "-TCI" in the project). Slow: NCPU is pinned to 1
-        #             because the TCI QEMU build OOMs otherwise. Built once,
-        #             then reused from the cache.
+        # ios       — JIT sysroot for the main app. Built once, then reused
+        #             from the cache.
         include:
           - { platform: ios, arch: arm64, label: iOS }
-          - { platform: ios-tci, arch: arm64, label: iOS SE }
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -174,9 +169,6 @@ jobs:
         run: |
           set -o pipefail
           sh -x ./scripts/build_dependencies.sh -p ${{ matrix.platform }} -a ${{ matrix.arch }} 2>&1 | tee /tmp/sysroot-build.log
-        env:
-          # TCI builds OOM on the default parallelism, so pin it to 1 worker.
-          NCPU: ${{ endsWith(matrix.platform, '-tci') && '1' || '0' }}
 
       # Diagnostics on failure. Two quirks of GitHub Actions shape this step:
       #   1. `shell: bash` runs with `-e -o pipefail`, so a grep with no
@@ -321,16 +313,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Each entry archives exactly one scheme, because build_utm.sh picks a
+        # Archives the iOS scheme, which build_utm.sh reads back by picking a
         # single .app out of the archive (`find … -name '*.app' | head -1`).
-        # Both entries run in parallel, so the wall-clock cost of shipping the
-        # JIT build and the SE build together is the cost of one archive.
-        # `sysroot` selects which sysroot the scheme consumes: the iOS-SE
-        # target links against sysroot-iOS-TCI-arm64 (PLATFORM_SUFFIX=-TCI),
-        # everything else uses the plain iOS sysroot.
         include:
           - { arch: arm64, sdk: iphoneos, platform: ios, sysroot: ios, scheme: iOS, label: 'iOS' }
-          - { arch: arm64, sdk: iphoneos, platform: ios, sysroot: ios-tci, scheme: iOS-SE, label: 'iOS SE' }
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -348,10 +334,9 @@ jobs:
             sysroot-${{ matrix.sysroot }}-${{ matrix.arch }}-
           fail-on-cache-miss: true
 
-      # SwiftPM clones 17 dependencies from scratch on every run, and with the
-      # matrix above that download happens twice in parallel. The key is the
-      # resolved file, so a dependency bump invalidates the cache but anything
-      # else reuses it.
+      # SwiftPM clones 17 dependencies from scratch on every run. The key is
+      # the resolved file, so a dependency bump invalidates the cache but
+      # anything else reuses it.
       - name: Restore SwiftPM Cache
         id: cache-swiftpm
         uses: actions/cache/restore@v4
@@ -369,7 +354,6 @@ jobs:
       # Built-in StikJIT's on-device pairing bridge (JITPairing/), linked into
       # the iOS app from build/ios-arm64/lib/libpoi_rppairing.a.
       - name: Build JIT pairing library
-        if: matrix.scheme == 'iOS'
         shell: bash
         run: |
           if ! command -v cargo >/dev/null 2>&1; then
@@ -458,16 +442,15 @@ jobs:
         #
         # package.sh separates the bundle/PRODUCT_NAME (which decides the .app
         # directory) from the destination IPA filename, so `path` stays stable
-        # here even though the SE bundle is now named "PC on iPhone SE".
+        # here even after the sibling bundle names change.
         #
         # The JIT build yields two IPAs from the SAME archive: `ipa` keeps the
         # dynamic-codesigning entitlement (needs a JIT-enabling app like
-        # StikDebug/UTM SE's own mechanism) and `ipa-hv` drops it, so the build
-        # runs without JIT on a stock device.
+        # StikDebug) and `ipa-hv` drops it, so the build runs without JIT on a
+        # stock device.
         include:
           - { label: 'PC-on-iPhone.ipa',    archive: iOS,    mode: ipa,    path: 'UTM.ipa' }
           - { label: 'PC-on-iPhone-HV.ipa', archive: iOS,    mode: ipa-hv, path: 'UTM.ipa' }
-          - { label: 'PC-on-iPhone-SE.ipa', archive: iOS-SE, mode: ipa-se, path: 'UTM SE.ipa' }
     steps:
       - name: Checkout
         uses: actions/checkout@v4

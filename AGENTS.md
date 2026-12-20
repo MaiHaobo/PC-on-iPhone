@@ -23,8 +23,6 @@ gotchas:
   reach it only through a security-scoped-bookmark dance — respect it for anything
   touching disk images, shared dirs, or file handles. **iOS runs QEMU in-thread and
   can launch it only once per process** — this constrains start/stop logic.
-- **UTM SE** (`iOS-SE` scheme, `*-tci` sysroots) is gated by the `WITH_QEMU_TCI`
-  compile flag — grep for it before changing anything that differs between editions.
 
 ## Generated files — never hand-edit
 

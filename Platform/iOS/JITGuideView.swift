@@ -33,8 +33,8 @@ struct JITGuideView: View {
         #if os(iOS) && WITH_JIT
         JITSetupGuideView(reason: reason, onDismiss: onDismiss)
         #else
-        // JIT is compiled out of this build (UTM SE); the guide is never
-        // presented, but keep the type available for the shared call sites.
+        // JIT is compiled out of this build; the guide is never presented,
+        // but keep the type available for the shared call sites.
         Color.clear.onAppear { onDismiss() }
         #endif
     }

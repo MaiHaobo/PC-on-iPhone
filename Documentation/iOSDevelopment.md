@@ -18,13 +18,9 @@ The easy way is to get the prebuilt dependences from [GitHub Actions][1]. Pick t
 |                       | Intel                      | Apple Silicon                  |
 |-----------------------|----------------------------|--------------------------------|
 | iOS                   | N/A                        | `ios-arm64`                    |
-| iOS SE                | N/A                        | `ios-tci-arm64`                |
 | iOS Simulator         | `ios_simulator-x86_64`     | `ios_simulator-arm64`          |
-| iOS Simulator SE      | `ios_simulator-tci-x86_64` | `ios_simulator-tci-arm64`      |
 | visionOS              | N/A                        | `visionos-arm64`               |
-| visionOS SE           | N/A                        | `visionos-tci-arm64`           |
 | visionOS Simulator    | N/A                        | `visionos_simulator-arm64`     |
-| visionOS Simulator SE | N/A                        | `visionos_simulator-tci-arm64` |
 
 After downloading the prebuilt artifacts of your choice, extract them to the root directory where you cloned the repository.
 
@@ -40,7 +36,7 @@ If you want to build the dependencies yourself, it is highly recommended that yo
     `pip3 install six pyparsing`
    Make sure to add `bison` to your `$PATH` environment variable!
     `export PATH=/usr/local/opt/bison/bin:/opt/homebrew/opt/bison/bin:$PATH`
-3. Run `./scripts/build_dependencies.sh -p PLATFORM -a ARCHITECTURE` where `ARCHITECTURE` is the last part of the table above (e.g. `x86_64`) and `PLATFORM` is the first part (e.g. `ios_simulator-tci`).
+3. Run `./scripts/build_dependencies.sh -p PLATFORM -a ARCHITECTURE` where `ARCHITECTURE` is the last part of the table above (e.g. `x86_64`) and `PLATFORM` is the first part (e.g. `ios_simulator`).
 4. Repeat the above for any other platforms and architectures you wish to target.
 
 ## Building PC on iPhone
@@ -53,7 +49,7 @@ You can build PC on iPhone for iOS with the script (run `./scripts/build_utm.sh`
 ./scripts/build_utm.sh -k iphoneos -s iOS -a arm64 -o /path/to/output/directory
 ```
 
-The built artifact is an unsigned `.xcarchive` which you can use with the package tool (see below). Replace `iOS` with `iOS-SE` to build UTM SE. Replace `iphoneos` with `xros` to build for visionOS.
+The built artifact is an unsigned `.xcarchive` which you can use with the package tool (see below). Replace `iphoneos` with `xros` to build for visionOS.
 
 ### Packaging
 
@@ -67,7 +63,7 @@ For a user friendly option, you can use [iOS App Signer][3] to re-sign the `.xca
 ./scripts/package.sh ipa-signed /path/to/UTM.xcarchive /path/to/output TEAM_ID PROFILE_UUID development HELPER_PROFILE_UUID
 ```
 
-This builds `UTM.ipa` in `/path/to/output` which can be installed by Xcode, iTunes, or AirDrop. Note that you need a "Development" signing certificate and NOT a "Distribution" certificate. This is because PC on iPhone requires a provisioning profile with the `get-task-allow` entitlement which Apple only grants for Development signing. `HELPER_PROFILE_UUID` is a second profile for the helper extension embedded in the app (`com.utmapp.UTM.iOSHelper`, or `com.utmapp.UTM-SE.iOSHelper` for `ipa-se-signed`), which runs QEMU tools such as `qemu-img` out of process on iOS 26 and later.
+This builds `UTM.ipa` in `/path/to/output` which can be installed by Xcode, iTunes, or AirDrop. Note that you need a "Development" signing certificate and NOT a "Distribution" certificate. This is because PC on iPhone requires a provisioning profile with the `get-task-allow` entitlement which Apple only grants for Development signing. `HELPER_PROFILE_UUID` is a second profile for the helper extension embedded in the app (`com.utmapp.UTM.iOSHelper`), which runs QEMU tools such as `qemu-img` out of process on iOS 26 and later.
 
 #### Unsigned IPA
 

@@ -11,7 +11,7 @@ usage () {
     echo ""
     echo "  -t teamid        Team Identifier for app groups. Optional for iOS. Required for macOS."
     echo "  -k sdk           Target SDK. Default iphoneos. [iphoneos|iphonesimulator|xros|xrsimulator|macosx]"
-    echo "  -s scheme        Target scheme. Default iOS/macOS depending on platform. [iOS|iOS-TCI|iOS-Remote|macOS]"
+    echo "  -s scheme        Target scheme. Default iOS/macOS depending on platform. [iOS|iOS-Remote|macOS]"
     echo "  -a architecture  Target architecture. Default arm64. [arm64|x86_64]"
     echo "  -o output        Output archive path. Default is current directory."
     echo "  -d derivedData   DerivedData path. Set this to a stable location so the"

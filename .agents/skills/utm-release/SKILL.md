@@ -97,7 +97,7 @@ title:
   Added, Support, …). If several PRs or commits build one feature, merge them
   into one bullet.
 - **Platform.** Judge from the files touched and from `#if os(...)`,
-  `WITH_QEMU_TCI`, `@available`, or `#available` checks. The code in
+  `@available`, or `#available` checks. The code in
   `Platform/macOS/`, the Apple Virtualization backend (`UTMAppleVirtualMachine`
   and `Configuration/UTMAppleConfiguration*`), `QEMUHelper`, `QEMULauncher`, and
   `utmctl` is macOS-only. If a change only applies from some OS version, add the

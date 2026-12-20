@@ -12,16 +12,16 @@ usage() {
 	echo "  MODE is one of:"
 	echo "          deb (Cydia DEB)"
 	echo "          ipa (unsigned IPA of full build with all entitlements)"
-	echo "          ipa-se (unsigned IPA of SE build)"
 	echo "          ipa-remote (unsigned IPA of Remote build)"
 	echo "          ipa-hv (unsigned IPA of full build without JIT entitlement)"
-	echo "          ipa-[se-|remote-]signed (signed IPA with valid PROFILE_NAME and TEAM_ID)"
+	echo "          ipa-signed (signed IPA of full build with valid PROFILE_NAME and TEAM_ID)"
+	echo "          ipa-remote-signed (signed IPA of Remote build with valid PROFILE_NAME and TEAM_ID)"
 	echo "  inputXcarchive is path to UTM.xcarchive"
 	echo "  outputPath is path to an EMPTY output directory for UTM.ipa or UTM.deb"
 	echo "  TEAM_ID is only used for ipa-signed and is the name of the team matching the profile"
 	echo "  PROFILE_NAME is only used for ipa-signed and is the name of the signing profile"
 	echo "  SIGNING_METHOD is only used for ipa-signed and is either 'development' (default) or 'app-store'"
-	echo "  HELPER_PROFILE_NAME is only used for ipa-signed and ipa-se-signed and is the name of the signing profile of the helper extension"
+	echo "  HELPER_PROFILE_NAME is only used for ipa-signed and is the name of the signing profile of the helper extension"
 	exit 1
 }
 
@@ -50,12 +50,6 @@ ipa-hv )
 	# the standard build's home screen name. Stamp the HV suffix on so the
 	# two stay distinguishable when both are installed on one device.
 	DISPLAY_NAME="PC on iPhone HV"
-	;;
-ipa-se | ipa-se-signed )
-	APP_NAME="PC on iPhone SE"
-	OUTPUT_NAME="UTM SE"
-	BUNDLE_ID="com.utmapp.poi-SE"
-	INPUT_APP="$INPUT/Products/Applications/PC on iPhone SE.app"
 	;;
 ipa-remote | ipa-remote-signed )
 	APP_NAME="PC on iPhone Remote"
@@ -154,9 +148,8 @@ EOL
 # not change the plist. The iOS target builds as com.utmapp.poi, and both the
 # JIT and HV IPAs are cut from that same archive, so without this the HV
 # package would declare com.utmapp.poi and installing it would replace the
-# standard build. (SE is unaffected: its target overrides
-# PRODUCT_BUNDLE_IDENTIFIER to com.utmapp.poi-SE at build time, so its plist is
-# already correct and the prefix check below skips it.)
+# standard build. (The prefix check below still leaves plists that already
+# carry a different identifier alone.)
 #
 # Sub-bundles (the helper .appex and any nested .app/.appex) are rewritten by
 # swapping the base id for the new one, so they stay in the same ID family as
@@ -305,8 +298,8 @@ create_fake_ipa() {
 	pwd="$(pwd)"
 	mkdir -p "$OUTPUT"
 	# Clear the previous run's leftovers. The IPA name depends on the caller,
-	# so glob rather than hardcoding "UTM.ipa" — the old hardcoded name left a
-	# stale "UTM SE.ipa" behind on reruns.
+	# so glob rather than hardcoding "UTM.ipa" — the old hardcoded name left
+	# stale IPAs behind on reruns.
 	rm -rf "$OUTPUT/Applications" "$OUTPUT/Payload" "$OUTPUT"/*.ipa
 	fake_sign "$NAME" "$BUNDLE_ID" "$INPUT/Products/Applications" "$OUTPUT" "$FAKEENT" || return 1
 	mv "$OUTPUT/Applications" "$OUTPUT/Payload"
@@ -441,27 +434,10 @@ EOL
 	create_fake_ipa "$NAME" "$BUNDLE_ID" "$INPUT" "$OUTPUT" "$FAKEENT" "$OUTPUT_NAME"
 	rm "$FAKEENT"
 	;;
-ipa-se )
-	FAKEENT="/tmp/fakeent.$$.plist"
-	cat >"$FAKEENT" <<EOL
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-	<key>com.apple.developer.kernel.increased-memory-limit</key>
-	<true/>
-	<key>com.apple.developer.kernel.extended-virtual-addressing</key>
-	<true/>
-</dict>
-</plist>
-EOL
-	create_fake_ipa "$NAME" "$BUNDLE_ID" "$INPUT" "$OUTPUT" "$FAKEENT" "$OUTPUT_NAME"
-	rm "$FAKEENT"
-	;;
 ipa-remote )
 	create_fake_ipa "$NAME" "$BUNDLE_ID" "$INPUT" "$OUTPUT" "" "$OUTPUT_NAME"
 	;;
-ipa-signed | ipa-se-signed )
+ipa-signed )
 	FAKEENT="/tmp/fakeent.$$.plist"
 	cat >"$FAKEENT" <<EOL
 <?xml version="1.0" encoding="UTF-8"?>

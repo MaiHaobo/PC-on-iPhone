@@ -46,7 +46,7 @@ APP=$(ls -dt ~/Library/Developer/Xcode/DerivedData/UTM-*/Build/Products/Debug/UT
   networking or none.
 - Compile-only checks for other platforms:
   - Add `CODE_SIGNING_ALLOWED=NO` and a separate `-derivedDataPath "$SCRATCH/dd-<scheme>"`.
-  - Use `-destination 'generic/platform=iOS'` with scheme `iOS`, `iOS-SE`, or
+  - Use `-destination 'generic/platform=iOS'` with scheme `iOS` or
     `iOS-Remote`, or `'generic/platform=visionOS'` with scheme `iOS`.
   - Add `ARCHS=arm64` to any `generic/` destination. Otherwise it tries to build
     universal and looks for `sysroot-*-arm64_x86_64`.
@@ -71,7 +71,7 @@ GitHub Actions run and extract them at the repo root. Build them yourself only
 when you're changing a dependency:
 
 ```sh
-./scripts/build_dependencies.sh -p macos -a arm64 > "$SCRATCH/deps.log" 2>&1   # -p ios|ios-tci|ios_simulator|visionos|…
+./scripts/build_dependencies.sh -p macos -a arm64 > "$SCRATCH/deps.log" 2>&1   # -p ios|ios_simulator|visionos|…
 grep -a "Building \|All done" "$SCRATCH/deps.log" | tail
 ```
 

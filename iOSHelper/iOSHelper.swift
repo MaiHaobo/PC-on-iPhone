@@ -28,7 +28,7 @@ final class iOSHelper: AppExtension {
     required init() {
     }
 
-    /// Xcode writes this into the generated Info.plist, expanding the build setting for UTM or UTM SE
+    /// Xcode writes this into the generated Info.plist, expanding the build setting for the host app
     @AppExtensionPoint.Bind
     var boundExtensionPoint: AppExtensionPoint {
         AppExtensionPoint.Identifier(host: "$(UTM_HOST_BUNDLE_IDENTIFIER)", name: "qemu-helper")

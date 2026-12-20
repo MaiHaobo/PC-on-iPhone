@@ -2,14 +2,14 @@
 
 This document details the release procedure for PC on iPhone team members. The release procedure is mostly automated by GitHub Actions. In short, when you create a new release on the GitHub repository, the following happens:
 
-1. If PC on iPhone dependencies are not cached from a previous run, build them for every platform (iOS, iOS TCI, iOS Simulator, visionOS, visionOS TCI, visionOS Simulator, macOS) and architecture.
-2. Build PC on iPhone for every scheme (iOS, iOS SE, iOS Remote, macOS) on each platform and architecture.
-3. Package the iOS and visionOS builds into fakesigned IPAs (`UTM.ipa`, `UTM-HV.ipa`, `UTM-SE.ipa`, `UTM-Remote.ipa`, and the `-visionOS` variants) and a jailbreak DEB (`UTM.deb`) and post them as release assets.
+1. If PC on iPhone dependencies are not cached from a previous run, build them for every platform (iOS, iOS Simulator, visionOS, visionOS Simulator, macOS) and architecture.
+2. Build PC on iPhone for every scheme (iOS, iOS Remote, macOS) on each platform and architecture.
+3. Package the iOS and visionOS builds into fakesigned IPAs (`UTM.ipa`, `UTM-HV.ipa`, `UTM-Remote.ipa`, and the `-visionOS` variants) and a jailbreak DEB (`UTM.deb`) and post them as release assets.
 4. Dispatch updates to the AltStore and Cydia repositories.
 5. Combine dependencies for macOS-arm64 and macOS-x86_64 into universal binaries and build PC on iPhone as a macOS universal binary.
 6. Sign, package, and notarize the universal build into a DMG and post it as a release asset.
 7. Sign and package the universal build for the Mac App Store and submit it to App Store Connect.
-8. Sign UTM SE and PC on iPhone Remote (iOS and visionOS) and submit them to App Store Connect.
+8. Sign PC on iPhone Remote (iOS and visionOS) and submit it to App Store Connect.
 
 For more details see the [build.yml](../.github/workflows/build.yml) file.
 
@@ -34,8 +34,7 @@ The app downloads the notes for its own version from the GitHub release and show
   | Prefix | Shown in |
   |--------|----------|
   | starts with `macOS`, e.g. `(macOS)`, `(macOS 26)` | macOS |
-  | starts with `iOS`, e.g. `(iOS)`, `(iOS 17)`, `(iOS Remote)` (but not `(iOS SE)`) | all iOS and visionOS builds, including UTM SE and PC on iPhone Remote |
-  | `(iOS SE)` exactly | UTM SE only |
+  | starts with `iOS`, e.g. `(iOS)`, `(iOS 17)`, `(iOS Remote)` | all iOS and visionOS builds, including PC on iPhone Remote |
   | starts with `visionOS` | visionOS builds only |
 
   Any other parenthesized prefix, such as `(iPadOS)`, `(AVF)`, or `(iOS, macOS)`, hides the line on **every** platform. Put components after the platform instead: `* (macOS) Settings: ...`. GitHub still shows every line.
@@ -66,8 +65,7 @@ The app downloads the notes for its own version from the GitHub release and show
 ### Asset file names
 
 **Every IPA that leaves the build must carry the version in its file name**, with a
-`v` prefix: `PC-on-iPhone-v0.4.1.ipa`, `PC-on-iPhone-HV-v0.4.1.ipa`,
-`PC-on-iPhone-SE-v0.4.1.ipa`.
+`v` prefix: `PC-on-iPhone-v0.4.1.ipa`, `PC-on-iPhone-HV-v0.4.1.ipa`.
 
 This applies to:
 
@@ -126,7 +124,6 @@ Please check the full list on [Github](https://github.com/utmapp/UTM/issues) and
 | UTM.dmg | macOS version | Mounting and copying UTM.app to /Applications | Yes | Yes | Yes |
 | UTM.ipa | Non-jailbroken iOS version (sideloading) | AltStore, etc (see guide) | Yes(2) | No | No |
 | UTM-HV.ipa | Non-jailbroken iOS version (TrollStore) | TrollStore | Yes | Yes(1) | Yes |
-| UTM-SE.ipa | Non-jailbroken iOS version (sideloading) | AltStore, enterprise signing, etc | No | No | No |
 | UTM-Remote.ipa | Remote client | Any | No | No | No |
 
 1. Hypervisor on iOS requires an M1 iPad or newer.
@@ -178,10 +175,6 @@ Below is a summary of all the variables and secrets used by GitHub Actions in th
 |`APP_STORE_LAUNCHER_PROFILE_UUID`|UUID of provisioning profile above                                                 |
 |`IOS_REMOTE_PROFILE_DATA`        |Base64 encoded provisioning profile of iOS Remote for App Store submission         |
 |`IOS_REMOTE_PROFILE_UUID`        |UUID of provisioning profile above                                                 |
-|`IOS_SE_PROFILE_DATA`            |Base64 encoded provisioning profile of iOS SE for App Store submission             |
-|`IOS_SE_PROFILE_UUID`            |UUID of provisioning profile above                                                 |
-|`IOS_SE_HELPER_PROFILE_DATA`     |Base64 encoded provisioning profile of the iOS SE helper extension for App Store   |
-|`IOS_SE_HELPER_PROFILE_UUID`     |UUID of provisioning profile above                                                 |
 |`IS_SELF_HOSTED_RUNNER`          |Set to `true` to use a self hosted macOS runner set up by the owner                |
 
 ### Signing for release
@@ -194,7 +187,7 @@ The following certificates (and associated private keys) must be exported from K
 
 Give a password when prompted and save it to the repository secret `SIGNING_CERTIFICATE_PASSWORD`. Then, in Terminal, convert the PKCS#12 file to Base64 and copy it: `cat Certificates.p12 | base64 | pbcopy` and paste it to `SIGNING_CERTIFICATE_P12_DATA`.
 
-Next you need to get each provisioning profile {3 profiles for macOS} X {1 for Developer ID, 1 for Mac App Store} plus the App Store profiles for iOS: UTM SE, its helper extension (`com.utmapp.UTM-SE.iOSHelper`) and PC on iPhone Remote. Save each UUID of the profile as `*_PROFILE_UUID` and the Base64 encoded data from `cat name.provisionprofile | base64 | pbcopy` as `*_PROFILE_DATA`.
+Next you need to get each provisioning profile {3 profiles for macOS} X {1 for Developer ID, 1 for Mac App Store} plus the App Store profile for iOS: PC on iPhone Remote. Save each UUID of the profile as `*_PROFILE_UUID` and the Base64 encoded data from `cat name.provisionprofile | base64 | pbcopy` as `*_PROFILE_DATA`.
 
 ### AltStore Repository
 

@@ -9,7 +9,7 @@ The build script sets up a build environment for the target platform and archite
 ```
 Usage: [VARIABLE...] build_dependencies.sh [-p platform] [-a architecture] [-q qemu_path] [-d] [-r]
 
-  -p platform      Target platform. Default ios. [ios|ios_simulator|ios-tci|ios_simulator-tci|macos]
+  -p platform      Target platform. Default ios. [ios|ios_simulator|macos|visionos|visionos_simulator]
   -a architecture  Target architecture. Default arm64. [armv7|armv7s|arm64|i386|x86_64]
   -q qemu_path     Do not download QEMU, use qemu_path instead.
   -d, --download   Force re-download of source even if already downloaded.
