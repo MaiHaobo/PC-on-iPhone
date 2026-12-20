@@ -417,7 +417,7 @@ private struct JITSetupGuideView: View {
                       action: (String, () -> Void)?) -> some View {
         numbered(number, title, detail) {
             if let (label, run) = action {
-                capsuleButton(label, action: run)
+                capsuleButton(LocalizedStringKey(label), action: run)
             }
         }
     }

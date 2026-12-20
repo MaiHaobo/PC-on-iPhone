@@ -154,7 +154,7 @@ enum BuiltInJIT {
         do {
             instance = try factory.extension(withIdentifier: identifier)
         } catch {
-            completion(.failure(error(2, "Could not find the JIT helper (\(identifier)): \(error.localizedDescription). Reinstall PC on iPhone.")))
+            completion(.failure(BuiltInJIT.error(2, "Could not find the JIT helper (\(identifier)): \(error.localizedDescription). Reinstall PC on iPhone.")))
             return
         }
         guard let payload = try? JSONEncoder().encode(request) else {
