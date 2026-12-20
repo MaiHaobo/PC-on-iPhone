@@ -71,3 +71,6 @@ build*/
 sysroot*/
 .DS_Store
 CodeSigning.xcconfig
+
+# Rust build output for the on-device pairing bridge (JITPairing/)
+JITPairing/target/

@@ -338,6 +338,10 @@ struct SettingsAdvancedSections: View {
 
         SettingsGroup(title: "JIT") {
             SettingsJITStatusRow()
+            #if os(iOS) && WITH_JIT
+            SettingsJITMethodRow()
+            SettingsJITPairingRow()
+            #endif
         }
 
         SettingsGroup(title: "JitStreamer") {
@@ -366,7 +370,7 @@ private struct SettingsJITStatusRow: View {
 
     private var hasJIT: Bool {
         #if os(iOS) && WITH_JIT
-        return Main.jitAvailable
+        return Main.refreshJITAvailability()
         #else
         return true
         #endif
@@ -392,6 +396,50 @@ private struct SettingsJITStatusRow: View {
         }
     }
 }
+
+#if os(iOS) && WITH_JIT
+
+/// Chooses how the app gets a debugger attached: its own built-in StikJIT
+/// helper, or handing over to StikDebug.
+private struct SettingsJITMethodRow: View {
+    var body: some View {
+        SettingsPickerRow(title: "JIT Method",
+                          systemImage: "wrench.and.screwdriver",
+                          tint: .general,
+                          key: JITMethod.defaultsKey,
+                          default: JITMethod.builtIn.rawValue,
+                          options: [("Built-in (StikJIT)", JITMethod.builtIn.rawValue),
+                                    ("StikDebug", JITMethod.stikDebug.rawValue)])
+    }
+}
+
+/// Opens the JIT guide to pair / import the pairing file and see its status.
+private struct SettingsJITPairingRow: View {
+    @State private var isGuidePresented = false
+    @State private var hasPairing = JITPairingFileStore.exists
+
+    var body: some View {
+        HStack(spacing: 16) {
+            Image(systemName: hasPairing ? "key.fill" : "key")
+                .font(.body)
+            Text("Pairing File")
+            Spacer()
+            Button(hasPairing ? "Manage…" : "Set Up…") {
+                isGuidePresented = true
+            }
+            .buttonStyle(.borderless)
+        }
+        .fullScreenCover(isPresented: $isGuidePresented) {
+            JITGuideView(reason: .newVirtualMachine) {
+                isGuidePresented = false
+                hasPairing = JITPairingFileStore.exists
+            }
+        }
+        .onAppear { hasPairing = JITPairingFileStore.exists }
+    }
+}
+
+#endif
 
 // MARK: - Simple reusable rows
 

@@ -73,9 +73,11 @@
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_altserver._tcp</string>
+		<string>_remotepairing._tcp</string>
+		<string>_remotepairing-pairable-host._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>The virtual machine may access the local network. UTM may also use the network to communicate with local servers.</string>
+	<string>The virtual machine may access the local network. UTM may also use the network to communicate with local servers, and PC on iPhone uses it to pair with this iPhone and reach its built-in JIT helper.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>UTM requests location data periodically to ensure the system keeps the background process active. Location data will never leave the device.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
@@ -157,5 +159,12 @@
 	<true/>
 	<key>AppGroupIdentifier</key>
 	<string>group.$(PRODUCT_BUNDLE_PREFIX:default=com.utmapp).UTM</string>
+	<!-- Background time for the on-device pairing session (JITOnDevicePairing.swift):
+	     the app keeps advertising while the user enters the PIN in Settings.
+	     The concrete identifier is <bundle id>.pairing.session. -->
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).pairing.*</string>
+	</array>
 </dict>
 </plist>

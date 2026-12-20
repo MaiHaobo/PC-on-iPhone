@@ -39,6 +39,10 @@
 #include "UTMLegacyViewState.h"
 #include "UTMSpiceIO.h"
 #include "GenerateKey.h"
+#if defined(WITH_JIT)
+/* On-device pairing bridge (JITPairing/, built by scripts/build_rppairing_ios.sh). */
+#include "../JITPairing/poi_rppairing.h"
+#endif
 #if TARGET_OS_IPHONE
 #if defined(WITH_LOCATION_BACKGROUND)
 #include "UTMLocationManager.h"

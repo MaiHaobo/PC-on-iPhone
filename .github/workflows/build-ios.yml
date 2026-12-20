@@ -366,6 +366,18 @@ jobs:
           [[ "$(xcode-select -p)" == "$TARGET"* ]] || sudo xcode-select -s "$TARGET"
           xcodebuild -version
 
+      # Built-in StikJIT's on-device pairing bridge (JITPairing/), linked into
+      # the iOS app from build/ios-arm64/lib/libpoi_rppairing.a.
+      - name: Build JIT pairing library
+        if: matrix.scheme == 'iOS'
+        shell: bash
+        run: |
+          if ! command -v cargo >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --profile minimal
+            . "$HOME/.cargo/env"
+          fi
+          ./scripts/build_rppairing_ios.sh
+
       - name: Build
         id: build-archive
         shell: bash

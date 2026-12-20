@@ -18,12 +18,17 @@
 #define UTMJailbreak_h
 
 #include <stdbool.h>
+#include <TargetConditionals.h>
 
 bool jb_has_jit_entitlement(void);
 bool jb_has_usb_entitlement(void);
 bool jb_has_hypervisor(void);
 bool jb_has_container(void);
 bool jb_has_cs_disabled(void);
+#if !TARGET_OS_OSX && defined(WITH_JIT)
+/* CS_DEBUGGED is set: StikDebug or the built-in JIT helper has attached. */
+bool jb_has_debugger_attached(void);
+#endif
 bool jb_enable_ptrace_hack(void);
 bool jb_increase_memlimit(void);
 bool jb_spawn_ptrace_child(int argc, char **argv);

@@ -7,13 +7,21 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		005D4136BD08D23F9213650F /* JITGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52124AEDAC76A56202009454 /* JITGuideView.swift */; };
+		022B4CF17A74F2EDCAB3F741 /* VMMainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ACF79C7E31D146E090523B7 /* VMMainTabView.swift */; platformFilter = ios; };
 		03FA9C722B9BBDB000C53A5A /* UTMConfigurationHostNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03FA9C712B9BBDB000C53A5A /* UTMConfigurationHostNetwork.swift */; };
 		03FA9C732B9BBDB000C53A5A /* UTMConfigurationHostNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03FA9C712B9BBDB000C53A5A /* UTMConfigurationHostNetwork.swift */; };
 		03FA9C742B9BBDB000C53A5A /* UTMConfigurationHostNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03FA9C712B9BBDB000C53A5A /* UTMConfigurationHostNetwork.swift */; };
 		03FA9C752B9BBDB000C53A5A /* UTMConfigurationHostNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03FA9C712B9BBDB000C53A5A /* UTMConfigurationHostNetwork.swift */; };
+		061DF697F3544B7CB1CF00E0 /* VMStorageOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F77D79FD0544650A02C3D2D /* VMStorageOverviewView.swift */; platformFilter = ios; };
 		10488F379FF913D2E7770E60 /* VMSnapshotData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16001E3BC682D8470EFCF312 /* VMSnapshotData.swift */; };
+		125AA1DC7FBA4F66960B7364 /* VMStorageSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D879ABD53F8245E7945C0B68 /* VMStorageSettingsView.swift */; platformFilter = ios; };
 		12618B76026270B5C1C8CD29 /* UTMSnapshotBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6FCF9E7BD060AB81411ABC /* UTMSnapshotBackend.swift */; };
+		1B6C48218C3FCBCC35DE7A11 /* JITPairingFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 022044249DC73457759D9BFD /* JITPairingFileStore.swift */; };
 		1C5910D866A20395225768B9 /* UTMAppleSnapshotBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CBB52BFA0D55FDEC6497878 /* UTMAppleSnapshotBackend.swift */; };
+		2633B08D5345E3839E38EE8D /* VMMainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ACF79C7E31D146E090523B7 /* VMMainTabView.swift */; platformFilter = ios; };
+		263507AC5370AB9A1A10677F /* VMCacheSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C419CA8296CD240EE9A5A59 /* VMCacheSettingsView.swift */; platformFilter = ios; };
+		282A5CA543507E60B6D1EF98 /* VMCacheSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C419CA8296CD240EE9A5A59 /* VMCacheSettingsView.swift */; platformFilter = ios; };
 		29B2D623BB879D2653CA8C53 /* VMSnapshotData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16001E3BC682D8470EFCF312 /* VMSnapshotData.swift */; };
 		2A3EFF2D980175F4D531E0E3 /* VMKeyboardAccessoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB38A22C8D69DB2D2C64107F /* VMKeyboardAccessoryView.swift */; };
 		2C33B3A92566C9B100A954A6 /* VMContextMenuModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C33B3A82566C9B100A954A6 /* VMContextMenuModifier.swift */; };
@@ -22,15 +30,27 @@
 		31D9CB9DD8370CF0CCCDE85C /* VMConfigQEMUCommandLineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03AEFABA6F4DF195E96AD2D5 /* VMConfigQEMUCommandLineView.swift */; };
 		393A92DAE84A47029BA5F829 /* UTMSnapshotService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFC4D9A586DD424D85B2FA1C /* UTMSnapshotService.swift */; };
 		41FCD5A63CB34D7F8E20F687 /* UTMSnapshotService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFC4D9A586DD424D85B2FA1C /* UTMSnapshotService.swift */; };
+		4B1F3A352C1044F1B789E686 /* VMStorageSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D879ABD53F8245E7945C0B68 /* VMStorageSettingsView.swift */; platformFilter = ios; };
 		4B224B9D279D4D8100B63CFF /* InListButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B224B9C279D4D8100B63CFF /* InListButtonStyle.swift */; };
 		4B224B9E279D4D8100B63CFF /* InListButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B224B9C279D4D8100B63CFF /* InListButtonStyle.swift */; };
 		4B224B9F279D4D8100B63CFF /* InListButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B224B9C279D4D8100B63CFF /* InListButtonStyle.swift */; };
+		5262578C81414FB2961356DB /* VMStorageOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F77D79FD0544650A02C3D2D /* VMStorageOverviewView.swift */; platformFilter = ios; };
 		5324DE20FD9339463499B17C /* VMConfigQEMUCommandLineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03AEFABA6F4DF195E96AD2D5 /* VMConfigQEMUCommandLineView.swift */; };
 		53A0BDD726D79FE40010EDC5 /* SavePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53A0BDD426D79FE40010EDC5 /* SavePanel.swift */; };
+		540643F387302C08BEC54FB7 /* JITHelper.appex in Embed JIT Helper */ = {isa = PBXBuildFile; fileRef = 5DE04EF68461564F734B48B8 /* JITHelper.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5A3966538C7644CE9E598CFE /* UTMAppleVmnetNetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F9F544E438D4BE8A5CA9360 /* UTMAppleVmnetNetworkManager.swift */; };
+		608642177D36CBBF875C340901 /* UTMSettingsSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608642177D36CBBF875C3409FF /* UTMSettingsSections.swift */; platformFilter = ios; };
+		608642177D36CBBF875C340902 /* UTMSettingsSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608642177D36CBBF875C3409FF /* UTMSettingsSections.swift */; platformFilter = ios; };
+		608642177D36CBBF875C34AB /* SettingsIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608642177D36CBBF875C34AA /* SettingsIconStyle.swift */; platformFilter = ios; };
+		608642177D36CBBF875C34AC /* SettingsIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608642177D36CBBF875C34AA /* SettingsIconStyle.swift */; platformFilter = ios; };
+		61574392900443DB835D58B1 /* JITHelperMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCE4B9FA0D98134D358773A /* JITHelperMessages.swift */; };
+		62144201B3348A3AC9DD8BA6 /* JITHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C744727A01AF3502789A0FE /* JITHelper.swift */; };
 		63353664DA55B4F6AC8BD07B /* UTMQemuSnapshotBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7335781A3EBC95B7BE01C90 /* UTMQemuSnapshotBackend.swift */; };
+		68408FA0E0BF41199B6E4E20 /* UTMPackageAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E644AA217F6F471792E0CB69 /* UTMPackageAnalyzer.swift */; platformFilter = ios; };
 		6E14FA50A12736E32EA02200 /* UTMSnapshotBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6FCF9E7BD060AB81411ABC /* UTMSnapshotBackend.swift */; };
 		738DDF2A88F46375A0D72177 /* UTMQemuSnapshotBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7335781A3EBC95B7BE01C90 /* UTMQemuSnapshotBackend.swift */; };
+		74794D5ED2D24EDDA2236658 /* UTMPackageAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E644AA217F6F471792E0CB69 /* UTMPackageAnalyzer.swift */; platformFilter = ios; };
+		75404B919E5E2997DFD0A11B /* JITHelperMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCE4B9FA0D98134D358773A /* JITHelperMessages.swift */; };
 		7591FABAADBC2544E9F0F37B /* VMConfigQEMUCommandLineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03AEFABA6F4DF195E96AD2D5 /* VMConfigQEMUCommandLineView.swift */; };
 		7EFF134EA0581C7A4CBBBAF5 /* VMConfigQEMUArgumentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF2D14863C5CDE332BC8698C /* VMConfigQEMUArgumentsView.swift */; };
 		83034C0726AB630F006B4BAF /* UTMPendingVMView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83034C0626AB630F006B4BAF /* UTMPendingVMView.swift */; };
@@ -109,17 +129,8 @@
 		842B9F8D28CC58B700031EE7 /* UTMPatches.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842B9F8C28CC58B700031EE7 /* UTMPatches.swift */; };
 		842B9F8E28CC58B700031EE7 /* UTMPatches.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842B9F8C28CC58B700031EE7 /* UTMPatches.swift */; };
 		8432329028C2CDAD00CFBC97 /* VMNavigationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8432328F28C2CDAD00CFBC97 /* VMNavigationListView.swift */; };
-		CE50B71F00000000000000A2 /* EditToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000A1 /* EditToggleButton.swift */; };
-		CE50B71F00000000000000B2 /* ConfirmationIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000B1 /* ConfirmationIcon.swift */; };
-		CE50B71F00000000000000C2 /* WizardComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000C1 /* WizardComponents.swift */; };
 		8432329128C2CDAD00CFBC97 /* VMNavigationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8432328F28C2CDAD00CFBC97 /* VMNavigationListView.swift */; };
-		CE50B71F00000000000000A3 /* EditToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000A1 /* EditToggleButton.swift */; };
-		CE50B71F00000000000000B3 /* ConfirmationIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000B1 /* ConfirmationIcon.swift */; };
-		CE50B71F00000000000000C3 /* WizardComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000C1 /* WizardComponents.swift */; };
 		8432329228C2CDAD00CFBC97 /* VMNavigationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8432328F28C2CDAD00CFBC97 /* VMNavigationListView.swift */; };
-		CE50B71F00000000000000A4 /* EditToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000A1 /* EditToggleButton.swift */; };
-		CE50B71F00000000000000B4 /* ConfirmationIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000B1 /* ConfirmationIcon.swift */; };
-		CE50B71F00000000000000C4 /* WizardComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000C1 /* WizardComponents.swift */; };
 		8432329428C2ED9000CFBC97 /* FileBrowseField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8432329328C2ED9000CFBC97 /* FileBrowseField.swift */; };
 		8432329528C2ED9000CFBC97 /* FileBrowseField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8432329328C2ED9000CFBC97 /* FileBrowseField.swift */; };
 		8432329628C2ED9000CFBC97 /* FileBrowseField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8432329328C2ED9000CFBC97 /* FileBrowseField.swift */; };
@@ -179,8 +190,8 @@
 		846F8D5D2E3891FE0037162B /* UTMKeyboardShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846F8D592E3891FE0037162B /* UTMKeyboardShortcuts.swift */; };
 		846F8D622E4072960037162B /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 846F8D612E4072960037162B /* AppIcon.icon */; };
 		846F8D632E4072960037162B /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 846F8D612E4072960037162B /* AppIcon.icon */; };
-		846F8D692E4075F00037162B /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 846F8D612E4072960037162B /* AppIcon.icon */; };
 		846F8D662E4072AA0037162B /* AppIcon-Remote.icon in Resources */ = {isa = PBXBuildFile; fileRef = 846F8D652E4072AA0037162B /* AppIcon-Remote.icon */; };
+		846F8D692E4075F00037162B /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 846F8D612E4072960037162B /* AppIcon.icon */; };
 		8471770627CC974F00D3A50B /* DefaultTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8471770527CC974F00D3A50B /* DefaultTextField.swift */; };
 		8471770727CC974F00D3A50B /* DefaultTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8471770527CC974F00D3A50B /* DefaultTextField.swift */; };
 		8471770827CC974F00D3A50B /* DefaultTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8471770527CC974F00D3A50B /* DefaultTextField.swift */; };
@@ -291,22 +302,6 @@
 		84C60FBB268269D700B58C00 /* VMDisplayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C60FB9268269D700B58C00 /* VMDisplayViewController.swift */; };
 		84CE3DAC2904C14100FF068B /* InAppSettingsKit in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = 84CE3DAB2904C14100FF068B /* InAppSettingsKit */; };
 		84CE3DAE2904C17C00FF068B /* IASKAppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84CE3DAD2904C17C00FF068B /* IASKAppSettings.swift */; platformFilter = ios; };
-		282A5CA543507E60B6D1EF98 /* VMCacheSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C419CA8296CD240EE9A5A59 /* VMCacheSettingsView.swift */; platformFilter = ios; };
-		68408FA0E0BF41199B6E4E20 /* UTMPackageAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E644AA217F6F471792E0CB69 /* UTMPackageAnalyzer.swift */; platformFilter = ios; };
-		74794D5ED2D24EDDA2236658 /* UTMPackageAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E644AA217F6F471792E0CB69 /* UTMPackageAnalyzer.swift */; platformFilter = ios; };
-		125AA1DC7FBA4F66960B7364 /* VMStorageSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D879ABD53F8245E7945C0B68 /* VMStorageSettingsView.swift */; platformFilter = ios; };
-		4B1F3A352C1044F1B789E686 /* VMStorageSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D879ABD53F8245E7945C0B68 /* VMStorageSettingsView.swift */; platformFilter = ios; };
-		5262578C81414FB2961356DB /* VMStorageOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F77D79FD0544650A02C3D2D /* VMStorageOverviewView.swift */; platformFilter = ios; };
-		061DF697F3544B7CB1CF00E0 /* VMStorageOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F77D79FD0544650A02C3D2D /* VMStorageOverviewView.swift */; platformFilter = ios; };
-		608642177D36CBBF875C340901 /* UTMSettingsSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608642177D36CBBF875C3409FF /* UTMSettingsSections.swift */; platformFilter = ios; };
-		608642177D36CBBF875C340902 /* UTMSettingsSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608642177D36CBBF875C3409FF /* UTMSettingsSections.swift */; platformFilter = ios; };
-		608642177D36CBBF875C34AB /* SettingsIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608642177D36CBBF875C34AA /* SettingsIconStyle.swift */; platformFilter = ios; };
-		608642177D36CBBF875C34AC /* SettingsIconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608642177D36CBBF875C34AA /* SettingsIconStyle.swift */; platformFilter = ios; };
-		EAE775ACDBCD7A180073B5C101 /* UTMSettingsDetailViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAE775ACDBCD7A180073B5C1FF /* UTMSettingsDetailViews.swift */; platformFilter = ios; };
-		EAE775ACDBCD7A180073B5C102 /* UTMSettingsDetailViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAE775ACDBCD7A180073B5C1FF /* UTMSettingsDetailViews.swift */; platformFilter = ios; };
-		2633B08D5345E3839E38EE8D /* VMMainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ACF79C7E31D146E090523B7 /* VMMainTabView.swift */; platformFilter = ios; };
-		022B4CF17A74F2EDCAB3F741 /* VMMainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ACF79C7E31D146E090523B7 /* VMMainTabView.swift */; platformFilter = ios; };
-		263507AC5370AB9A1A10677F /* VMCacheSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C419CA8296CD240EE9A5A59 /* VMCacheSettingsView.swift */; platformFilter = ios; };
 		84CE3DAF2904C17C00FF068B /* IASKAppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84CE3DAD2904C17C00FF068B /* IASKAppSettings.swift */; platformFilter = ios; };
 		84CE3DB12904C7A100FF068B /* UTMSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84CE3DB02904C7A100FF068B /* UTMSettingsView.swift */; platformFilter = ios; };
 		84CE3DB22904C7A100FF068B /* UTMSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84CE3DB02904C7A100FF068B /* UTMSettingsView.swift */; platformFilter = ios; };
@@ -333,11 +328,15 @@
 		9DFF2F0A05DA5A4B5FA35917 /* VMKeyboardAccessoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB38A22C8D69DB2D2C64107F /* VMKeyboardAccessoryView.swift */; };
 		A1C4F00230C1200000CA9501 /* CapsLockRemapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C4F00130C1200000CA9501 /* CapsLockRemapper.swift */; };
 		A5A9A26C444286951EC315D9 /* VMSnapshotData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16001E3BC682D8470EFCF312 /* VMSnapshotData.swift */; };
+		A61545EBA18295A4D051B9B5 /* libpoi_rppairing.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6D3B4B2AB1DAB909A71B8291 /* libpoi_rppairing.a */; };
 		AFC3FBE9C92083C52D800437 /* UTMSnapshotManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9CF0C724EB2633D0B87ACE /* UTMSnapshotManifest.swift */; };
+		B0FD4FB2BF08B5A517A32BA6 /* JITBuiltIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 056E4EC998485F67A0EC76C8 /* JITBuiltIn.swift */; };
 		B329049C270FE136002707AC /* AltKit in Frameworks */ = {isa = PBXBuildFile; productRef = B329049B270FE136002707AC /* AltKit */; };
 		B3DDF57226E9BBA300CE47F0 /* AltKit in Frameworks */ = {isa = PBXBuildFile; productRef = B3DDF57126E9BBA300CE47F0 /* AltKit */; };
 		B56B01FE103C463CC3F84753 /* VMConfigQEMUArgumentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF2D14863C5CDE332BC8698C /* VMConfigQEMUArgumentsView.swift */; };
 		BCB19D49AC1352354193ACB6 /* UTMSnapshotManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9CF0C724EB2633D0B87ACE /* UTMSnapshotManifest.swift */; };
+		C56D4C5AB657219B7DF7B02D /* JITGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52124AEDAC76A56202009454 /* JITGuideView.swift */; };
+		C67C4F4DB510F86CC3D48153 /* StikJIT.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 213C479B8534887834316D9B /* StikJIT.xcframework */; };
 		CD77BE422CAB51B40074ADD2 /* UTMScriptingExportCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD77BE412CAB519F0074ADD2 /* UTMScriptingExportCommand.swift */; };
 		CD77BE442CB38F060074ADD2 /* UTMScriptingImportCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD77BE432CB38F060074ADD2 /* UTMScriptingImportCommand.swift */; };
 		CD84C2092D3B446D00829850 /* UTMScriptingRegistryEntryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD84C2082D3B446D00829850 /* UTMScriptingRegistryEntryImpl.swift */; };
@@ -692,6 +691,18 @@
 		CE4698F924C8FBD9008C1BD6 /* Icons in Resources */ = {isa = PBXBuildFile; fileRef = CE4698F824C8FBD9008C1BD6 /* Icons */; };
 		CE4698FA24C8FBD9008C1BD6 /* Icons in Resources */ = {isa = PBXBuildFile; fileRef = CE4698F824C8FBD9008C1BD6 /* Icons */; };
 		CE5076DB250AB55D00C26C19 /* VMDisplayMetalViewController+Pencil.m in Sources */ = {isa = PBXBuildFile; fileRef = CE5076DA250AB55D00C26C19 /* VMDisplayMetalViewController+Pencil.m */; platformFilter = ios; };
+		CE50B71F00000000000000A2 /* EditToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000A1 /* EditToggleButton.swift */; };
+		CE50B71F00000000000000A3 /* EditToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000A1 /* EditToggleButton.swift */; };
+		CE50B71F00000000000000A4 /* EditToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000A1 /* EditToggleButton.swift */; };
+		CE50B71F00000000000000A5 /* EditToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000A1 /* EditToggleButton.swift */; };
+		CE50B71F00000000000000B2 /* ConfirmationIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000B1 /* ConfirmationIcon.swift */; };
+		CE50B71F00000000000000B3 /* ConfirmationIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000B1 /* ConfirmationIcon.swift */; };
+		CE50B71F00000000000000B4 /* ConfirmationIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000B1 /* ConfirmationIcon.swift */; };
+		CE50B71F00000000000000B5 /* ConfirmationIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000B1 /* ConfirmationIcon.swift */; };
+		CE50B71F00000000000000C2 /* WizardComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000C1 /* WizardComponents.swift */; };
+		CE50B71F00000000000000C3 /* WizardComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000C1 /* WizardComponents.swift */; };
+		CE50B71F00000000000000C4 /* WizardComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000C1 /* WizardComponents.swift */; };
+		CE50B71F00000000000000C5 /* WizardComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000C1 /* WizardComponents.swift */; };
 		CE5451A626AF5F0F008594E5 /* virglrenderer.1.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE5451A126AF5F0F008594E5 /* virglrenderer.1.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		CE5451A826AF5F10008594E5 /* epoxy.0.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE5451A226AF5F0F008594E5 /* epoxy.0.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		CE5451AA26AF5F10008594E5 /* GLESv2.framework in Embed Libraries */ = {isa = PBXBuildFile; fileRef = CE5451A326AF5F0F008594E5 /* GLESv2.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -1209,9 +1220,6 @@
 		CEF7F6172AEEDCC400E34952 /* Main.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB63A7524F4654400CAF323 /* Main.swift */; };
 		CEF7F6192AEEDCC400E34952 /* VMCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE2D954324AD4F980059923A /* VMCardView.swift */; };
 		CEF7F61A2AEEDCC400E34952 /* VMNavigationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8432328F28C2CDAD00CFBC97 /* VMNavigationListView.swift */; };
-		CE50B71F00000000000000A5 /* EditToggleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000A1 /* EditToggleButton.swift */; };
-		CE50B71F00000000000000B5 /* ConfirmationIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000B1 /* ConfirmationIcon.swift */; };
-		CE50B71F00000000000000C5 /* WizardComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE50B71F00000000000000C1 /* WizardComponents.swift */; };
 		CEF7F61B2AEEDCC400E34952 /* UTMSingleWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841E58CD28937FED00137A20 /* UTMSingleWindowView.swift */; };
 		CEF7F61C2AEEDCC400E34952 /* UTMLegacyQemuConfiguration+Sharing.m in Sources */ = {isa = PBXBuildFile; fileRef = CE059DC4243BFA3200338317 /* UTMLegacyQemuConfiguration+Sharing.m */; };
 		CEF7F61D2AEEDCC400E34952 /* SizeTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C505AB28C588EC007CE8FF /* SizeTextField.swift */; };
@@ -1350,9 +1358,12 @@
 		CEFE98DF29485237007CB7A8 /* UTM.sdef in Resources */ = {isa = PBXBuildFile; fileRef = CEFE98DE29485237007CB7A8 /* UTM.sdef */; };
 		CEFE98E129485776007CB7A8 /* UTMScriptingVirtualMachineImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFE98E029485776007CB7A8 /* UTMScriptingVirtualMachineImpl.swift */; };
 		D38CFF45AB0566027A30677F /* VMSnapshotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5BB911D9C7D6564198DAC87 /* VMSnapshotsView.swift */; };
+		DB3C44979A0DE478C95AA4ED /* JITOnDevicePairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE40482B9ED3144896F24C5C /* JITOnDevicePairing.swift */; };
 		E1B70310A596175A0E9F3025 /* UTMSnapshotManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9CF0C724EB2633D0B87ACE /* UTMSnapshotManifest.swift */; };
 		E427638537FF5935C6DCAF11 /* VMSnapshotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5BB911D9C7D6564198DAC87 /* VMSnapshotsView.swift */; };
 		E75442DAFC2ED7AF55CC87CA /* VMConfigQEMUArgumentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF2D14863C5CDE332BC8698C /* VMConfigQEMUArgumentsView.swift */; };
+		EAE775ACDBCD7A180073B5C101 /* UTMSettingsDetailViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAE775ACDBCD7A180073B5C1FF /* UTMSettingsDetailViews.swift */; platformFilter = ios; };
+		EAE775ACDBCD7A180073B5C102 /* UTMSettingsDetailViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAE775ACDBCD7A180073B5C1FF /* UTMSettingsDetailViews.swift */; platformFilter = ios; };
 		EFAB3C24B8C39BC85EEFE028 /* UTMSnapshotBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6FCF9E7BD060AB81411ABC /* UTMSnapshotBackend.swift */; };
 		F3B87AB8E7FA8B9648FC0EAD /* VMSnapshotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5BB911D9C7D6564198DAC87 /* VMSnapshotsView.swift */; };
 		FA897DF5FDA34A4F8F6782AD /* UTMSnapshotService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFC4D9A586DD424D85B2FA1C /* UTMSnapshotService.swift */; };
@@ -1367,6 +1378,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		73434832BB05CCF3A5D6D699 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CE550BC1225947990063E575 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D9AF418E83B9DE91A940CD53;
+			remoteInfo = JITHelper;
+		};
 		8401FD7B269BECF200265F0D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = CE550BC1225947990063E575 /* Project object */;
@@ -1460,6 +1478,17 @@
 				84E3A8FB293DB7240024A740 /* utmctl in Embed CLI Tool */,
 			);
 			name = "Embed CLI Tool";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1FB4A74A47DBE6EB8EAAA4C /* Embed JIT Helper */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				540643F387302C08BEC54FB7 /* JITHelper.appex in Embed JIT Helper */,
+			);
+			name = "Embed JIT Helper";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		CE0B6E6D24AD66CE00FE012D /* Embed Libraries */ = {
@@ -1783,6 +1812,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		022044249DC73457759D9BFD /* JITPairingFileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JITPairingFileStore.swift; sourceTree = "<group>"; };
 		037DAA1C2B0B92580061ACB3 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/VMDisplayWindow.strings; sourceTree = "<group>"; };
 		037DAA1D2B0B92580061ACB3 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		037DAA1E2B0B92580061ACB3 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -1792,17 +1822,23 @@
 		037DAA222B0B92580061ACB3 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		03AEFABA6F4DF195E96AD2D5 /* VMConfigQEMUCommandLineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMConfigQEMUCommandLineView.swift; sourceTree = "<group>"; };
 		03FA9C712B9BBDB000C53A5A /* UTMConfigurationHostNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMConfigurationHostNetwork.swift; sourceTree = "<group>"; };
+		056E4EC998485F67A0EC76C8 /* JITBuiltIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JITBuiltIn.swift; sourceTree = "<group>"; };
+		0C744727A01AF3502789A0FE /* JITHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JITHelper.swift; sourceTree = "<group>"; };
 		0CBB52BFA0D55FDEC6497878 /* UTMAppleSnapshotBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMAppleSnapshotBackend.swift; sourceTree = "<group>"; };
 		0F9CF0C724EB2633D0B87ACE /* UTMSnapshotManifest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMSnapshotManifest.swift; sourceTree = "<group>"; };
 		16001E3BC682D8470EFCF312 /* VMSnapshotData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMSnapshotData.swift; sourceTree = "<group>"; };
+		213C479B8534887834316D9B /* StikJIT.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = StikJIT.xcframework; path = Frameworks/StikJIT.xcframework; sourceTree = SOURCE_ROOT; };
 		2C33B3A82566C9B100A954A6 /* VMContextMenuModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMContextMenuModifier.swift; sourceTree = "<group>"; };
+		2C419CA8296CD240EE9A5A59 /* VMCacheSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMCacheSettingsView.swift; sourceTree = "<group>"; };
 		2C6D9E02256EE454003298E6 /* VMDisplayQemuTerminalWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMDisplayQemuTerminalWindowController.swift; sourceTree = "<group>"; };
 		38E2C5FE357F6FEDAEA675CA /* UTMScriptingSnapshotImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMScriptingSnapshotImpl.swift; sourceTree = "<group>"; };
 		45D72A942B94CE89000D16E9 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		45D72A952B94CEE0000D16E9 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		45D72A962B94CEF5000D16E9 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = "pl.lproj/Info-RemotePlist.strings"; sourceTree = "<group>"; };
+		4ACF79C7E31D146E090523B7 /* VMMainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMMainTabView.swift; sourceTree = "<group>"; };
 		4B224B9C279D4D8100B63CFF /* InListButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InListButtonStyle.swift; sourceTree = "<group>"; };
 		4F9F544E438D4BE8A5CA9360 /* UTMAppleVmnetNetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMAppleVmnetNetworkManager.swift; sourceTree = "<group>"; };
+		52124AEDAC76A56202009454 /* JITGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JITGuideView.swift; sourceTree = "<group>"; };
 		521F3EFA2414F73800130500 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		5286EC8E2437488E007E6CBC /* VMDisplayMetalViewController+Gamepad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "VMDisplayMetalViewController+Gamepad.h"; sourceTree = "<group>"; };
 		5286EC8F2437488E007E6CBC /* VMDisplayMetalViewController+Gamepad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "VMDisplayMetalViewController+Gamepad.m"; sourceTree = "<group>"; };
@@ -1817,6 +1853,9 @@
 		5A1746A228BA9C4300278241 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = fi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		5A1746A528BA9C4300278241 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = fi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		5A1746A628BA9C4300278241 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = fi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		5DE04EF68461564F734B48B8 /* JITHelper.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = JITHelper.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		608642177D36CBBF875C3409FF /* UTMSettingsSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMSettingsSections.swift; sourceTree = "<group>"; };
+		608642177D36CBBF875C34AA /* SettingsIconStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsIconStyle.swift; sourceTree = "<group>"; };
 		61EBDE9F2AACA83100B959A2 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/VMDisplayWindow.strings; sourceTree = "<group>"; };
 		61EBDEA02AACA83100B959A2 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		61EBDEA12AACA83100B959A2 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -1824,6 +1863,9 @@
 		61EBDEA32AACA83100B959A2 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ru; path = ru.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		61EBDEA42AACA83100B959A2 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		61EBDEA52AACA83100B959A2 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		6D3B4B2AB1DAB909A71B8291 /* libpoi_rppairing.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libpoi_rppairing.a; path = "build/ios-arm64/lib/libpoi_rppairing.a"; sourceTree = SOURCE_ROOT; };
+		7CCE4B9FA0D98134D358773A /* JITHelperMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JITHelperMessages.swift; sourceTree = "<group>"; };
+		7F77D79FD0544650A02C3D2D /* VMStorageOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMStorageOverviewView.swift; sourceTree = "<group>"; };
 		83034C0626AB630F006B4BAF /* UTMPendingVMView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMPendingVMView.swift; sourceTree = "<group>"; };
 		835AA7B026AB7C85007A0411 /* UTMPendingVirtualMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMPendingVirtualMachine.swift; sourceTree = "<group>"; };
 		836CA97E28FCC39700EB9EF0 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -1866,9 +1908,6 @@
 		84258C41288F806400C66366 /* VMToolbarUSBMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMToolbarUSBMenuView.swift; sourceTree = "<group>"; };
 		842B9F8C28CC58B700031EE7 /* UTMPatches.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMPatches.swift; sourceTree = "<group>"; };
 		8432328F28C2CDAD00CFBC97 /* VMNavigationListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMNavigationListView.swift; sourceTree = "<group>"; };
-		CE50B71F00000000000000A1 /* EditToggleButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditToggleButton.swift; sourceTree = "<group>"; };
-		CE50B71F00000000000000B1 /* ConfirmationIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmationIcon.swift; sourceTree = "<group>"; };
-		CE50B71F00000000000000C1 /* WizardComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WizardComponents.swift; sourceTree = "<group>"; };
 		8432329328C2ED9000CFBC97 /* FileBrowseField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileBrowseField.swift; sourceTree = "<group>"; };
 		8432329728C3017F00CFBC97 /* GlobalFileImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalFileImporter.swift; sourceTree = "<group>"; };
 		843232B628C4816100CFBC97 /* UTMDownloadSupportToolsTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMDownloadSupportToolsTask.swift; sourceTree = "<group>"; };
@@ -1958,14 +1997,6 @@
 		84C60FB62681A41B00B58C00 /* VMToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMToolbarView.swift; sourceTree = "<group>"; };
 		84C60FB9268269D700B58C00 /* VMDisplayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMDisplayViewController.swift; sourceTree = "<group>"; };
 		84CE3DAD2904C17C00FF068B /* IASKAppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IASKAppSettings.swift; sourceTree = "<group>"; };
-		2C419CA8296CD240EE9A5A59 /* VMCacheSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMCacheSettingsView.swift; sourceTree = "<group>"; };
-		E644AA217F6F471792E0CB69 /* UTMPackageAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMPackageAnalyzer.swift; sourceTree = "<group>"; };
-		D879ABD53F8245E7945C0B68 /* VMStorageSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMStorageSettingsView.swift; sourceTree = "<group>"; };
-		7F77D79FD0544650A02C3D2D /* VMStorageOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMStorageOverviewView.swift; sourceTree = "<group>"; };
-		608642177D36CBBF875C3409FF /* UTMSettingsSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMSettingsSections.swift; sourceTree = "<group>"; };
-		608642177D36CBBF875C34AA /* SettingsIconStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsIconStyle.swift; sourceTree = "<group>"; };
-		EAE775ACDBCD7A180073B5C1FF /* UTMSettingsDetailViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMSettingsDetailViews.swift; sourceTree = "<group>"; };
-		4ACF79C7E31D146E090523B7 /* VMMainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMMainTabView.swift; sourceTree = "<group>"; };
 		84CE3DB02904C7A100FF068B /* UTMSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMSettingsView.swift; sourceTree = "<group>"; };
 		84CF5DD2288DCE6400D01721 /* VMDisplayHostedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMDisplayHostedView.swift; sourceTree = "<group>"; };
 		84CF5DF4288F558400D01721 /* VMToolbarDriveMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMToolbarDriveMenuView.swift; sourceTree = "<group>"; };
@@ -1980,6 +2011,7 @@
 		84F746BA276FF70700A20C87 /* VMDisplayQemuDisplayController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMDisplayQemuDisplayController.swift; sourceTree = "<group>"; };
 		84F909FE289488F90008DBE2 /* MenuLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuLabel.swift; sourceTree = "<group>"; };
 		85EC516327CC8C98004A51DE /* VMConfigAdvancedNetworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMConfigAdvancedNetworkView.swift; sourceTree = "<group>"; };
+		8FB3456F979EC4DE0ECE3E61 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9786BB59294056960032B858 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A1C4F00130C1200000CA9501 /* CapsLockRemapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapsLockRemapper.swift; sourceTree = "<group>"; };
 		B5BB911D9C7D6564198DAC87 /* VMSnapshotsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VMSnapshotsView.swift; sourceTree = "<group>"; };
@@ -2134,6 +2166,9 @@
 		CE5076D9250AB55D00C26C19 /* VMDisplayMetalViewController+Pencil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "VMDisplayMetalViewController+Pencil.h"; sourceTree = "<group>"; };
 		CE5076DA250AB55D00C26C19 /* VMDisplayMetalViewController+Pencil.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "VMDisplayMetalViewController+Pencil.m"; sourceTree = "<group>"; };
 		CE50A41F2637BB200050430F /* Build.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Build.xcconfig; sourceTree = "<group>"; };
+		CE50B71F00000000000000A1 /* EditToggleButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditToggleButton.swift; sourceTree = "<group>"; };
+		CE50B71F00000000000000B1 /* ConfirmationIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmationIcon.swift; sourceTree = "<group>"; };
+		CE50B71F00000000000000C1 /* WizardComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WizardComponents.swift; sourceTree = "<group>"; };
 		CE54252C2436E48D00E520F7 /* UTMLegacyQemuConfigurationPortForward.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UTMLegacyQemuConfigurationPortForward.h; sourceTree = "<group>"; };
 		CE54252D2436E48D00E520F7 /* UTMLegacyQemuConfigurationPortForward.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UTMLegacyQemuConfigurationPortForward.m; sourceTree = "<group>"; };
 		CE54252F2437C09C00E520F7 /* UTMLegacyQemuConfiguration+Drives.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UTMLegacyQemuConfiguration+Drives.h"; sourceTree = "<group>"; };
@@ -2316,6 +2351,8 @@
 		CEFE96762B69A7CC000F00C9 /* VMRemoteSessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMRemoteSessionState.swift; sourceTree = "<group>"; };
 		CEFE98DE29485237007CB7A8 /* UTM.sdef */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = UTM.sdef; sourceTree = "<group>"; };
 		CEFE98E029485776007CB7A8 /* UTMScriptingVirtualMachineImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMScriptingVirtualMachineImpl.swift; sourceTree = "<group>"; };
+		D879ABD53F8245E7945C0B68 /* VMStorageSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMStorageSettingsView.swift; sourceTree = "<group>"; };
+		DA9749D5993C76E31FF65D8E /* poi_rppairing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = poi_rppairing.h; sourceTree = "<group>"; };
 		DB38A22C8D69DB2D2C64107F /* VMKeyboardAccessoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMKeyboardAccessoryView.swift; sourceTree = "<group>"; };
 		DE6FCF9E7BD060AB81411ABC /* UTMSnapshotBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMSnapshotBackend.swift; sourceTree = "<group>"; };
 		E2D64BC7241DB24B0034E0C6 /* UTMSpiceIO.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UTMSpiceIO.h; sourceTree = "<group>"; };
@@ -2327,6 +2364,7 @@
 		E5F4A2672D4E702000662468 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		E5F4A2682D4E726B00662468 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		E5F4A2692D4E736C00662468 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = "ko.lproj/Info-RemotePlist.strings"; sourceTree = "<group>"; };
+		E644AA217F6F471792E0CB69 /* UTMPackageAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMPackageAnalyzer.swift; sourceTree = "<group>"; };
 		E68D491C28AC018700D34C54 /* es-419 */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-419"; path = "es-419.lproj/VMDisplayWindow.strings"; sourceTree = "<group>"; };
 		E68D491D28AC018D00D34C54 /* es-419 */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-419"; path = "es-419.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		E68D491E28AC018D00D34C54 /* es-419 */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-419"; path = "es-419.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
@@ -2335,6 +2373,8 @@
 		E68D492228AC018E00D34C54 /* es-419 */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-419"; path = "es-419.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		E68D492328AC018E00D34C54 /* es-419 */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-419"; path = "es-419.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		E6F791192903EEC6000BAAC9 /* es-419 */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-419"; path = "es-419.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		EAE775ACDBCD7A180073B5C1FF /* UTMSettingsDetailViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMSettingsDetailViews.swift; sourceTree = "<group>"; };
+		EE40482B9ED3144896F24C5C /* JITOnDevicePairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JITOnDevicePairing.swift; sourceTree = "<group>"; };
 		EFC4D9A586DD424D85B2FA1C /* UTMSnapshotService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTMSnapshotService.swift; sourceTree = "<group>"; };
 		F6DA2DA62AAFED5F0070DCD1 /* zh-HK */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-HK"; path = "zh-HK.lproj/VMDisplayWindow.strings"; sourceTree = "<group>"; };
 		F6DA2DA72AAFED5F0070DCD1 /* zh-HK */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-HK"; path = "zh-HK.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
@@ -2470,6 +2510,7 @@
 				CE2D936624AD46670059923A /* spice-server.1.framework in Frameworks */,
 				CE2D936724AD46670059923A /* pixman-1.0.framework in Frameworks */,
 				CEA9053D25F9824700801E7C /* usb-1.0.0.framework in Frameworks */,
+				A61545EBA18295A4D051B9B5 /* libpoi_rppairing.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2721,9 +2762,35 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E51E4B589DF5F1576E2A1EC0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C67C4F4DB510F86CC3D48153 /* StikJIT.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		07B443C7809ABAE9D1DECE65 /* JITPairing */ = {
+			isa = PBXGroup;
+			children = (
+				DA9749D5993C76E31FF65D8E /* poi_rppairing.h */,
+			);
+			path = JITPairing;
+			sourceTree = "<group>";
+		};
+		1646487E80BD12F55143B3DF /* JITHelper */ = {
+			isa = PBXGroup;
+			children = (
+				8FB3456F979EC4DE0ECE3E61 /* Info.plist */,
+				0C744727A01AF3502789A0FE /* JITHelper.swift */,
+				7CCE4B9FA0D98134D358773A /* JITHelperMessages.swift */,
+			);
+			path = JITHelper;
+			sourceTree = "<group>";
+		};
 		841619A42843150E000034B2 /* Legacy */ = {
 			isa = PBXGroup;
 			children = (
@@ -2910,6 +2977,8 @@
 				CE2D63FE22653C7500FC7E63 /* spice-client-glib-2.0.8.framework */,
 				CE2D641822653C7500FC7E63 /* spice-server.1.framework */,
 				CE2D641722653C7500FC7E63 /* ssl.1.1.framework */,
+				213C479B8534887834316D9B /* StikJIT.xcframework */,
+				6D3B4B2AB1DAB909A71B8291 /* libpoi_rppairing.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -3031,6 +3100,10 @@
 				CEC1B00A2BBB211C0088119D /* PrivacyInfo.xcprivacy */,
 				5286EC91243748AC007E6CBC /* Settings.bundle */,
 				CE231D442BDDFA61006D6DC3 /* Donation.storekit */,
+				056E4EC998485F67A0EC76C8 /* JITBuiltIn.swift */,
+				022044249DC73457759D9BFD /* JITPairingFileStore.swift */,
+				EE40482B9ED3144896F24C5C /* JITOnDevicePairing.swift */,
+				52124AEDAC76A56202009454 /* JITGuideView.swift */,
 			);
 			path = iOS;
 			sourceTree = "<group>";
@@ -3099,6 +3172,8 @@
 				84A57CC030641C9100BA5139 /* iOSHelper */,
 				CE550BCA225947990063E575 /* Products */,
 				CE2D63D622653C7300FC7E63 /* Frameworks */,
+				1646487E80BD12F55143B3DF /* JITHelper */,
+				07B443C7809ABAE9D1DECE65 /* JITPairing */,
 			);
 			sourceTree = "<group>";
 			usesTabs = 0;
@@ -3117,6 +3192,7 @@
 				CEA3EDFA30168B9000AAA8E4 /* QEMURenderServer.app */,
 				84A57CB130641C6800BA5139 /* iOSHelper.appex */,
 				84A57D0930641D0000BA5139 /* iOSHelper-SE.appex */,
+				5DE04EF68461564F734B48B8 /* JITHelper.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -3478,12 +3554,15 @@
 				CE59A7B12ABCC75F00E5FFBD /* Patch Settings bundle */,
 				CE2D937524AD46670059923A /* Embed Libraries */,
 				84A57CB930641C6800BA5139 /* Embed ExtensionKit Extensions */,
+				C1FB4A74A47DBE6EB8EAAA4C /* Embed JIT Helper */,
+				61044E8A9A245BBA6DFEDCA4 /* Embed StikJIT */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				CE9A353326533A52005077CF /* PBXTargetDependency */,
 				84A57CB730641C6800BA5139 /* PBXTargetDependency */,
+				B77D4AFFA9DB31B9F8A583AD,
 			);
 			name = iOS;
 			packageProductDependencies = (
@@ -3659,6 +3738,22 @@
 			productReference = CEF7F6D32AEEDCC400E34952 /* PC on iPhone Remote.app */;
 			productType = "com.apple.product-type.application";
 		};
+		D9AF418E83B9DE91A940CD53 /* JITHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9AF24A63B918B639A981AA74 /* Build configuration list for PBXNativeTarget "JITHelper" */;
+			buildPhases = (
+				9B514E9CA5A4F4D068F50993 /* Sources */,
+				E51E4B589DF5F1576E2A1EC0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JITHelper;
+			productName = JITHelper;
+			productReference = 5DE04EF68461564F734B48B8 /* JITHelper.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -3698,7 +3793,7 @@
 					};
 				};
 			};
-			buildConfigurationList = CE550BC4225947990063E575 /* Build configuration list for PBXProject "UTM" */;
+			buildConfigurationList = CE550BC4225947990063E575 /* Build configuration list for PBXProject "iOS" */;
 			compatibilityVersion = "Xcode 9.3";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -3751,6 +3846,7 @@
 				84E3A8EF293DB37E0024A740 /* utmctl */,
 				84A57CB030641C6800BA5139 /* iOSHelper */,
 				84A57D0130641D0000BA5139 /* iOSHelper-SE */,
+				D9AF418E83B9DE91A940CD53 /* JITHelper */,
 			);
 		};
 /* End PBXProject section */
@@ -3865,6 +3961,22 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		61044E8A9A245BBA6DFEDCA4 /* Embed StikJIT */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Embed StikJIT";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nSRC=\"$SRCROOT/Frameworks/StikJIT.xcframework/ios-arm64/StikJIT.framework\"\nDST=\"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/StikJIT.framework\"\nrm -rf \"$DST\"\nmkdir -p \"$(dirname \"$DST\")\"\nditto \"$SRC\" \"$DST\"\nrm -rf \"$DST/Headers\" \"$DST/Modules\"\nPLIST=\"$DST/Info.plist\"\nif [ ! -f \"$PLIST\" ]; then\n  plutil -create xml1 \"$PLIST\"\n  plutil -insert CFBundleIdentifier -string \"$PRODUCT_BUNDLE_IDENTIFIER.StikJIT\" \"$PLIST\"\n  plutil -insert CFBundleExecutable -string StikJIT \"$PLIST\"\n  plutil -insert CFBundleName -string StikJIT \"$PLIST\"\n  plutil -insert CFBundlePackageType -string FMWK \"$PLIST\"\n  plutil -insert CFBundleInfoDictionaryVersion -string 6.0 \"$PLIST\"\n  plutil -insert CFBundleShortVersionString -string 1.9.0 \"$PLIST\"\n  plutil -insert CFBundleVersion -string 1.9.0 \"$PLIST\"\n  plutil -insert MinimumOSVersion -string 17.4 \"$PLIST\"\n  plutil -insert CFBundleSupportedPlatforms -array \"$PLIST\"\n  plutil -insert CFBundleSupportedPlatforms.0 -string iPhoneOS \"$PLIST\"\nfi\nif [ -n \"$EXPANDED_CODE_SIGN_IDENTITY\" ] && [ \"$CODE_SIGNING_ALLOWED\" != \"NO\" ]; then\n  codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" --timestamp=none \"$DST\"\nfi\n";
+			showEnvVarsInLog = 0;
+		};
 		CE11C03B2BD46F7600E103A0 /* Generate Info.plist */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -4045,6 +4157,15 @@
 			files = (
 				84E3A8F3293DB37E0024A740 /* UTMCtl.swift in Sources */,
 				CEC794BD2949663C00121A9F /* UTMScripting.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B514E9CA5A4F4D068F50993 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				75404B919E5E2997DFD0A11B /* JITHelperMessages.swift in Sources */,
+				62144201B3348A3AC9DD8BA6 /* JITHelper.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4240,6 +4361,11 @@
 				68408FA0E0BF41199B6E4E20 /* UTMPackageAnalyzer.swift in Sources */,
 				125AA1DC7FBA4F66960B7364 /* VMStorageSettingsView.swift in Sources */,
 				5262578C81414FB2961356DB /* VMStorageOverviewView.swift in Sources */,
+				B0FD4FB2BF08B5A517A32BA6 /* JITBuiltIn.swift in Sources */,
+				1B6C48218C3FCBCC35DE7A11 /* JITPairingFileStore.swift in Sources */,
+				DB3C44979A0DE478C95AA4ED /* JITOnDevicePairing.swift in Sources */,
+				C56D4C5AB657219B7DF7B02D /* JITGuideView.swift in Sources */,
+				61574392900443DB835D58B1 /* JITHelperMessages.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4669,6 +4795,7 @@
 				74794D5ED2D24EDDA2236658 /* UTMPackageAnalyzer.swift in Sources */,
 				4B1F3A352C1044F1B789E686 /* VMStorageSettingsView.swift in Sources */,
 				061DF697F3544B7CB1CF00E0 /* VMStorageOverviewView.swift in Sources */,
+				005D4136BD08D23F9213650F /* JITGuideView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4877,6 +5004,11 @@
 		85EC515E27CC74AA004A51DE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			productRef = 85EC515D27CC74AA004A51DE /* SwiftTerm */;
+		};
+		B77D4AFFA9DB31B9F8A583AD = {
+			isa = PBXTargetDependency;
+			target = D9AF418E83B9DE91A940CD53 /* JITHelper */;
+			targetProxy = 73434832BB05CCF3A5D6D699 /* PBXContainerItemProxy */;
 		};
 		CE9A353326533A52005077CF /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -5149,7 +5281,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				UTM_HOST_BUNDLE_IDENTIFIER = "com.utmapp.poi";
+				UTM_HOST_BUNDLE_IDENTIFIER = com.utmapp.poi;
 				XROS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Debug;
@@ -5186,7 +5318,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				UTM_HOST_BUNDLE_IDENTIFIER = "com.utmapp.poi";
+				UTM_HOST_BUNDLE_IDENTIFIER = com.utmapp.poi;
 				XROS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Release;
@@ -5306,6 +5438,77 @@
 			};
 			name = Release;
 		};
+		A51A4F74A61C258A4C08ABD3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "$(CODE_SIGN_IDENTITY_IOS:default=Apple Development)";
+				CODE_SIGN_STYLE = "$(CODE_SIGN_STYLE_IOS:default=)";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Frameworks",
+				);
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = JITHelper/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.utmapp.poi.JITHelper;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AF6F4CFD88ADE8489C30FCE2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "$(CODE_SIGN_IDENTITY_IOS:default=Apple Development)";
+				CODE_SIGN_STYLE = "$(CODE_SIGN_STYLE_IOS:default=)";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Frameworks",
+				);
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = JITHelper/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.utmapp.poi.JITHelper;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		CE2D93BC24AD46670059923A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -5317,6 +5520,7 @@
 				CODE_SIGN_STYLE = "$(CODE_SIGN_STYLE_IOS:default=)";
 				ENABLE_BITCODE = NO;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				EX_ENABLE_EXTENSION_POINT_GENERATION = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"WITH_JIT=1",
@@ -5330,7 +5534,20 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.utmapp.poi";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/build/ios-arm64/lib",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-liconv",
+					"-lresolv",
+					"-framework",
+					Security,
+					"-framework",
+					CoreFoundation,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.utmapp.poi;
 				PRODUCT_NAME = "$(PROJECT_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_IOS:default=)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
@@ -5356,6 +5573,7 @@
 				CODE_SIGN_STYLE = "$(CODE_SIGN_STYLE_IOS:default=)";
 				ENABLE_BITCODE = NO;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				EX_ENABLE_EXTENSION_POINT_GENERATION = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"WITH_JIT=1",
@@ -5369,7 +5587,20 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.utmapp.poi";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/build/ios-arm64/lib",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-liconv",
+					"-lresolv",
+					"-framework",
+					Security,
+					"-framework",
+					CoreFoundation,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.utmapp.poi;
 				PRODUCT_NAME = "$(PROJECT_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_IOS:default=)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
@@ -5407,7 +5638,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.utmapp.poi";
+				PRODUCT_BUNDLE_IDENTIFIER = com.utmapp.poi;
 				PRODUCT_NAME = "$(PROJECT_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_MAC:default=)";
 				SUPPORTED_PLATFORMS = macosx;
@@ -5442,7 +5673,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.utmapp.poi";
+				PRODUCT_BUNDLE_IDENTIFIER = com.utmapp.poi;
 				PRODUCT_NAME = "$(PROJECT_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "$(PROVISIONING_PROFILE_SPECIFIER_MAC:default=)";
 				SUPPORTED_PLATFORMS = macosx;
@@ -5948,6 +6179,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		9AF24A63B918B639A981AA74 /* Build configuration list for PBXNativeTarget "JITHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF6F4CFD88ADE8489C30FCE2 /* Debug */,
+				A51A4F74A61C258A4C08ABD3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		CE2D93BB24AD46670059923A /* Build configuration list for PBXNativeTarget "iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -5966,7 +6206,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CE550BC4225947990063E575 /* Build configuration list for PBXProject "UTM" */ = {
+		CE550BC4225947990063E575 /* Build configuration list for PBXProject "iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				CE550BDD2259479D0063E575 /* Debug */,

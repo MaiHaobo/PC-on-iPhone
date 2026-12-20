@@ -226,11 +226,23 @@ fake_sign() {
 		while IFS= read -r _nested; do
 			rewrite_bundle_id "$_nested/Info.plist" "$_base_id" "$_bundle_id" || return 1
 		done < <(find "$_output/Applications/$_name.app" -mindepth 1 -type d \
-			\( -name '*.appex' -o -name '*.app' \) -print)
+			\( -name '*.appex' -o -name '*.app' -o -name '*.framework' \) -print)
+
+		# The pairing session's background task identifier has to share the
+		# app's bundle id, so its permitted pattern follows the rename too.
+		local _app_plist="$_output/Applications/$_name.app/Info.plist"
+		if /usr/libexec/PlistBuddy -c "Print :BGTaskSchedulerPermittedIdentifiers:0" \
+			"$_app_plist" >/dev/null 2>&1; then
+			/usr/libexec/PlistBuddy -c \
+				"Set :BGTaskSchedulerPermittedIdentifiers:0 ${_bundle_id}.pairing.*" \
+				"$_app_plist" || return 1
+		fi
 	fi
 
 	find "$_output" -type d -path '*/Frameworks/*.framework' -exec ldid -S \{\} \;
 	find "$_output" -type d -path '*/Extensions/*.appex' -exec ldid -S \{\} \;
+	# Classic app extensions (the JIT helper) live in PlugIns, not Extensions.
+	find "$_output" -type d -path '*/PlugIns/*.appex' -exec ldid -S \{\} \;
 	if [ ! -z "${_fakeent}" ]; then
 		ldid -S${_fakeent} -I${_bundle_id} "$_output/Applications/$_name.app/$_name"
 	fi

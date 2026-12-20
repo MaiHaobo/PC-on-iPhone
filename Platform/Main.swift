@@ -37,13 +37,13 @@ class Main {
     /// Re-read the process's JIT state.
     ///
     /// The launch-time probe runs the ptrace tricks, which is a one-shot
-    /// affair. Once an external debugger (StikDebug) attaches and sets
-    /// CS_DEBUGGED, the cheap checks below become true — that is what the
-    /// JIT guide polls after handing off.
+    /// affair. Once an external debugger (StikDebug) or the built-in JIT
+    /// helper attaches and sets CS_DEBUGGED, the cheap checks below become
+    /// true — that is what the JIT guide polls after handing off.
     @discardableResult
     static func refreshJITAvailability() -> Bool {
         #if (os(iOS) || os(visionOS)) && WITH_JIT
-        if jb_has_jit_entitlement() || jb_has_cs_disabled() {
+        if jb_has_jit_entitlement() || jb_has_cs_disabled() || jb_has_debugger_attached() {
             jitAvailable = true
         }
         #endif
