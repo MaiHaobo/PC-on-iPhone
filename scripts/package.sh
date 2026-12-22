@@ -232,12 +232,25 @@ fake_sign() {
 		fi
 	fi
 
-	find "$_output" -type d -path '*/Frameworks/*.framework' -exec ldid -S \{\} \;
-	find "$_output" -type d -path '*/Extensions/*.appex' -exec ldid -S \{\} \;
+	# ldid -S on a bundle directory needs that directory's Info.plist. With
+	# find -exec, a missing plist only prints an assertion and find still
+	# returns 0, silently shipping an unsigned/badly signed bundle. Walk
+	# explicitly so every path is logged and any failure aborts packaging.
+	sign_bundles() {
+		local _pattern=$1
+		local _bundle
+		while IFS= read -r -d '' _bundle; do
+			echo "  fakesign: ${_bundle}"
+			ldid -S "$_bundle" || return 1
+		done < <(find "$_output" -type d -path "$_pattern" -print0)
+	}
+	sign_bundles '*/Frameworks/*.framework' || return 1
+	sign_bundles '*/Extensions/*.appex' || return 1
 	# Classic app extensions (the JIT helper) live in PlugIns, not Extensions.
-	find "$_output" -type d -path '*/PlugIns/*.appex' -exec ldid -S \{\} \;
+	sign_bundles '*/PlugIns/*.appex' || return 1
 	if [ ! -z "${_fakeent}" ]; then
-		ldid -S${_fakeent} -I${_bundle_id} "$_output/Applications/$_name.app/$_name"
+		echo "  fakesign: $_output/Applications/$_name.app/$_name"
+		ldid -S${_fakeent} -I${_bundle_id} "$_output/Applications/$_name.app/$_name" || return 1
 	fi
 }
 

@@ -32,6 +32,11 @@ on:
         required: false
         default: ''
         type: string
+      archive_run_id:
+        description: 'Skip building and repackage the Archive-iOS-arm64 artifact from this run ID'
+        required: false
+        default: ''
+        type: string
 
 # The default token is read-only, which makes `gh release upload` fail with
 # "HTTP 403: Resource not accessible by integration". Uploading release assets
@@ -79,7 +84,7 @@ jobs:
 
   build-sysroot:
     name: Build Sysroot
-    if: inputs.attach_run_id == ''
+    if: inputs.attach_run_id == '' && inputs.archive_run_id == ''
     runs-on: ${{ fromJSON(needs.configuration.outputs.runner) }}
     needs: configuration
     strategy:
@@ -319,7 +324,7 @@ jobs:
 
   build-ios:
     name: Build ${{ matrix.label }}
-    if: inputs.attach_run_id == ''
+    if: inputs.attach_run_id == '' && inputs.archive_run_id == ''
     runs-on: ${{ fromJSON(needs.configuration.outputs.runner) }}
     needs: [configuration, build-sysroot]
     strategy:
@@ -440,12 +445,12 @@ jobs:
   package-ios:
     name: Package ${{ matrix.label }}
     runs-on: ${{ fromJSON(needs.configuration.outputs.runner) }}
-    needs: [configuration, build-ios]
+    needs: [configuration]
     # Both entry points produce the same set of IPAs:
     #   - a Release, which attaches them to the release
-    #   - a manual dispatch with package_ipa=true, which uploads them as
-    #     build artifacts
-    if: inputs.attach_run_id == '' && (github.event_name == 'release' || github.event.inputs.package_ipa == 'true')
+    #   - a manual dispatch with package_ipa=true (or archive_run_id set),
+    #     which uploads them as build artifacts
+    if: inputs.attach_run_id == '' && (github.event_name == 'release' || github.event.inputs.package_ipa == 'true' || inputs.archive_run_id != '')
     strategy:
       fail-fast: false
       matrix:
@@ -471,20 +476,30 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: Archive-${{ matrix.archive }}-arm64
+          run-id: ${{ inputs.archive_run_id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install ldid
         run: brew install ldid dpkg
 
+      # Each matrix entry gets its own output directory. Both jobs share one
+      # runner workspace; package.sh deletes "$OUTPUT/Applications" before
+      # copying the archive, so writing both IPAs to "." made the two jobs
+      # overwrite each other's app bundle mid-sign (the resulting mixed
+      # signatures caused launch crashes with no crash report).
       - name: Fakesign IPA
         run: |
-          tar -xf UTM.xcarchive.tgz
-          ./scripts/package.sh ${{ matrix.mode }} UTM.xcarchive .
+          WORK_DIR="$PWD/work-${{ matrix.mode }}"
+          OUT_DIR="$PWD/out-${{ matrix.mode }}"
+          mkdir -p "$WORK_DIR" "$OUT_DIR"
+          tar -xf UTM.xcarchive.tgz -C "$WORK_DIR"
+          ./scripts/package.sh ${{ matrix.mode }} "$WORK_DIR/UTM.xcarchive" "$OUT_DIR"
 
       # Rename to the release-facing name so the asset is unambiguous even
       # though package.sh derives the filename from the bundle name.
       - name: Rename for release
         if: matrix.path != matrix.label
-        run: mv -v "${{ matrix.path }}" "${{ matrix.label }}"
+        run: mv -v "out-${{ matrix.mode }}/${{ matrix.path }}" "${{ matrix.label }}"
 
       - name: Upload Artifact
         if: github.event_name != 'release'
