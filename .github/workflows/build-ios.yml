@@ -27,6 +27,11 @@ on:
         required: false
         default: ''
         type: string
+      attach_run_id:
+        description: 'Instead of building, attach IPAs from this run ID to release_tag'
+        required: false
+        default: ''
+        type: string
 
 # The default token is read-only, which makes `gh release upload` fail with
 # "HTTP 403: Resource not accessible by integration". Uploading release assets
@@ -74,6 +79,7 @@ jobs:
 
   build-sysroot:
     name: Build Sysroot
+    if: inputs.attach_run_id == ''
     runs-on: ${{ fromJSON(needs.configuration.outputs.runner) }}
     needs: configuration
     strategy:
@@ -313,6 +319,7 @@ jobs:
 
   build-ios:
     name: Build ${{ matrix.label }}
+    if: inputs.attach_run_id == ''
     runs-on: ${{ fromJSON(needs.configuration.outputs.runner) }}
     needs: [configuration, build-sysroot]
     strategy:
@@ -438,7 +445,7 @@ jobs:
     #   - a Release, which attaches them to the release
     #   - a manual dispatch with package_ipa=true, which uploads them as
     #     build artifacts
-    if: github.event_name == 'release' || github.event.inputs.package_ipa == 'true'
+    if: inputs.attach_run_id == '' && (github.event_name == 'release' || github.event.inputs.package_ipa == 'true')
     strategy:
       fail-fast: false
       matrix:
@@ -499,3 +506,29 @@ jobs:
           echo "token permissions for this repo: $(gh api repos/${{ github.repository }} --jq '.permissions // "unknown"' 2>&1 | head -1)"
           ls -la "${{ matrix.label }}"
           gh release upload "$RELEASE_TAG" "${{ matrix.label }}" --clobber
+
+  # Attach IPAs produced by an earlier successful run without needing the
+  # (sometimes unavailable) Xcode hosted runner or a slow local round-trip.
+  attach-artifacts:
+    name: Attach IPAs to ${{ inputs.release_tag }}
+    if: inputs.attach_run_id != '' && inputs.release_tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Download packaged IPAs
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.attach_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: 'PC-on-iPhone*.ipa'
+          merge-multiple: true
+          path: attach
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          ls -la attach
+          gh release upload "$RELEASE_TAG" attach/PC-on-iPhone.ipa attach/PC-on-iPhone-HV.ipa --clobber
