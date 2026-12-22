@@ -444,7 +444,9 @@ jobs:
 
   package-ios:
     name: Package ${{ matrix.label }}
-    runs-on: ${{ fromJSON(needs.configuration.outputs.runner) }}
+    # Packaging only needs PlistBuddy, ldid and zip — no Xcode or sysroot —
+    # so use a standard macOS runner instead of contending for xcode-27.
+    runs-on: macos-15
     needs: [configuration]
     # Both entry points produce the same set of IPAs:
     #   - a Release, which attaches them to the release
