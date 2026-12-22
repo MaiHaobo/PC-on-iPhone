@@ -22,6 +22,11 @@ on:
         default: 'false'
         type: choice
         options: ['false', 'true']
+      release_tag:
+        description: 'Upload the packaged IPAs to this existing release tag (optional)'
+        required: false
+        default: ''
+        type: string
 
 # The default token is read-only, which makes `gh release upload` fail with
 # "HTTP 403: Resource not accessible by integration". Uploading release assets
@@ -486,10 +491,11 @@ jobs:
       # token is read-only and produces a bare "HTTP 403: Resource not
       # accessible by integration" that says nothing about why.
       - name: Upload Release Asset
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || inputs.release_tag != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.release_tag }}
         run: |
           echo "token permissions for this repo: $(gh api repos/${{ github.repository }} --jq '.permissions // "unknown"' 2>&1 | head -1)"
           ls -la "${{ matrix.label }}"
-          gh release upload "${{ github.event.release.tag_name }}" "${{ matrix.label }}" --clobber
+          gh release upload "$RELEASE_TAG" "${{ matrix.label }}" --clobber
