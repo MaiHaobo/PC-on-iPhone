@@ -444,9 +444,10 @@ jobs:
 
   package-ios:
     name: Package ${{ matrix.label }}
-    # Packaging only needs PlistBuddy, ldid and zip — no Xcode or sysroot —
-    # so use a standard macOS runner instead of contending for xcode-27.
-    runs-on: macos-26
+    # Packaging only needs ldid, plist editing and zip — no Xcode, no sysroot,
+    # no macOS-only APIs (package.sh falls back to scripts/plist_helper.py on
+    # Linux). Running on ubuntu-latest avoids waiting for scarce macOS runners.
+    runs-on: ubuntu-latest
     needs: [configuration]
     # Both entry points produce the same set of IPAs:
     #   - a Release, which attaches them to the release
@@ -482,7 +483,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install ldid
-        run: brew install ldid dpkg
+        run: brew install ldid
 
       # Each matrix entry gets its own output directory. Both jobs share one
       # runner workspace; package.sh deletes "$OUTPUT/Applications" before

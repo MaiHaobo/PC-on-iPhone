@@ -141,6 +141,26 @@ EOL
 	rm "$OPTIONS"
 }
 
+# PlistBuddy is macOS-only; on Linux (ubuntu-latest packaging) fall back to
+# scripts/plist_helper.py so the same packaging code works on both platforms.
+plist_op() {
+	local _op=$1
+	local _plist=$2
+	local _key=$3
+	local _value=${4:-}
+	if [ -x /usr/libexec/PlistBuddy ]; then
+		case $_op in
+		print) /usr/libexec/PlistBuddy -c "Print :$_key" "$_plist" ;;
+		set)   /usr/libexec/PlistBuddy -c "Set :$_key $_value" "$_plist" ;;
+		add)   /usr/libexec/PlistBuddy -c "Add :$_key string $_value" "$_plist" ;;
+		esac
+	elif [ "$_op" = print ]; then
+		python3 "$BASEDIR/scripts/plist_helper.py" "$_op" "$_plist" "$_key"
+	else
+		python3 "$BASEDIR/scripts/plist_helper.py" "$_op" "$_plist" "$_key" "$_value"
+	fi
+}
+
 # Rewrites CFBundleIdentifier in an Info.plist to $_bundle_id.
 #
 # Needed because the build product only ever knows the bundle id its target was
@@ -162,7 +182,7 @@ rewrite_bundle_id() {
 	[ -f "$_plist" ] || return 0
 
 	local _current
-	_current=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$_plist" 2>/dev/null) || return 0
+	_current=$(plist_op print "$_plist" "CFBundleIdentifier" 2>/dev/null) || return 0
 	[ -z "$_current" ] && return 0
 	# Leave unrelated identifiers alone (third-party frameworks, etc).
 	case "$_current" in
@@ -171,13 +191,13 @@ rewrite_bundle_id() {
 	esac
 
 	local _new=${_current/#$_from/$_to}
-	if ! /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier ${_new}" "$_plist"; then
+	if ! plist_op set "$_plist" "CFBundleIdentifier" "$_new"; then
 		echo "error: could not set CFBundleIdentifier in $_plist" >&2
 		return 1
 	fi
 	echo "  bundle id: ${_current} -> ${_new}"
 	# Read it back so a silent no-op cannot ship.
-	if [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$_plist")" != "$_new" ]; then
+	if [ "$(plist_op print "$_plist" "CFBundleIdentifier")" != "$_new" ]; then
 		echo "error: CFBundleIdentifier did not stick in $_plist" >&2
 		return 1
 	fi
@@ -200,10 +220,8 @@ fake_sign() {
 	# archive (HV). The plist already carries a CFBundleDisplayName, so Set
 	# with an Add fallback covers either shape.
 	if [ -n "$DISPLAY_NAME" ]; then
-		/usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $DISPLAY_NAME" \
-			"$_output/Applications/$_name.app/Info.plist" 2>/dev/null ||
-		/usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string $DISPLAY_NAME" \
-			"$_output/Applications/$_name.app/Info.plist"
+		plist_op set "$_output/Applications/$_name.app/Info.plist" "CFBundleDisplayName" "$DISPLAY_NAME" 2>/dev/null ||
+		plist_op add "$_output/Applications/$_name.app/Info.plist" "CFBundleDisplayName" "$DISPLAY_NAME"
 	fi
 
 	# Rename the bundle identifier on disk before signing, so the signature
@@ -224,11 +242,9 @@ fake_sign() {
 		# The pairing session's background task identifier has to share the
 		# app's bundle id, so its permitted pattern follows the rename too.
 		local _app_plist="$_output/Applications/$_name.app/Info.plist"
-		if /usr/libexec/PlistBuddy -c "Print :BGTaskSchedulerPermittedIdentifiers:0" \
-			"$_app_plist" >/dev/null 2>&1; then
-			/usr/libexec/PlistBuddy -c \
-				"Set :BGTaskSchedulerPermittedIdentifiers:0 ${_bundle_id}.pairing.*" \
-				"$_app_plist" || return 1
+		if plist_op print "$_app_plist" "BGTaskSchedulerPermittedIdentifiers:0" >/dev/null 2>&1; then
+			plist_op set "$_app_plist" "BGTaskSchedulerPermittedIdentifiers:0" \
+				"${_bundle_id}.pairing.*" || return 1
 		fi
 	fi
 
@@ -262,7 +278,7 @@ create_deb() {
 	local DEB_TMP="$OUTPUT/deb"
 	local IPA_PATH="$DEB_TMP/var/tmp/com.utmapp.UTM"
 	local SIZE_KIB=`du -sk "$INPUT_APP"| cut -f 1`
-	local VERSION=`/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$INPUT_APP/Info.plist"`
+	local VERSION=`plist_op print "$INPUT_APP/Info.plist" "CFBundleShortVersionString"`
 
 	mkdir -p "$OUTPUT"
 	rm -rf "$DEB_TMP"
@@ -467,7 +483,7 @@ EOL
 	TMPINPUT="/tmp/UTM.$$.xcarchive"
 	cp -a "$INPUT" "$TMPINPUT"
 	BUILT_PATH=$(find "$TMPINPUT" -name '*.app' -type d | head -1)
-	PLATFORM="$(/usr/libexec/PlistBuddy -c "Print :DTPlatformName" "$BUILT_PATH/Info.plist")"
+	PLATFORM="$(plist_op print "$BUILT_PATH/Info.plist" "DTPlatformName")"
 	if [ "$PLATFORM" != "xros" ]; then
 		codesign --force --sign - --entitlements "$FAKEENT" --timestamp=none "$BUILT_PATH"
 	fi
