@@ -505,7 +505,7 @@ jobs:
         run: |
           echo "token permissions for this repo: $(gh api repos/${{ github.repository }} --jq '.permissions // "unknown"' 2>&1 | head -1)"
           ls -la "${{ matrix.label }}"
-          gh release upload "$RELEASE_TAG" "${{ matrix.label }}" --clobber
+          gh release upload "$RELEASE_TAG" "${{ matrix.label }}" -R "$GITHUB_REPOSITORY" --clobber
 
   # Attach IPAs produced by an earlier successful run without needing the
   # (sometimes unavailable) Xcode hosted runner or a slow local round-trip.
@@ -531,4 +531,4 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           ls -la attach
-          gh release upload "$RELEASE_TAG" attach/PC-on-iPhone.ipa attach/PC-on-iPhone-HV.ipa --clobber
+          gh release upload "$RELEASE_TAG" attach/PC-on-iPhone.ipa attach/PC-on-iPhone-HV.ipa -R "$GITHUB_REPOSITORY" --clobber
