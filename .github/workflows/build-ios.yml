@@ -37,6 +37,12 @@ on:
         required: false
         default: ''
         type: string
+      probe_ipas:
+        description: 'Also produce JIT-component bisection IPAs (noappex / nojit)'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
 
 # The default token is read-only, which makes `gh release upload` fail with
 # "HTTP 403: Resource not accessible by integration". Uploading release assets
@@ -522,6 +528,22 @@ jobs:
           python3 scripts/diagnose_ipa.py old.ipa > /tmp/old.txt
           python3 scripts/diagnose_ipa.py "${{ matrix.label }}" > /tmp/new.txt
           diff -u /tmp/old.txt /tmp/new.txt || true
+
+      - name: Bisection Probe IPAs
+        if: inputs.probe_ipas == 'true' && matrix.mode == 'ipa'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          python3 scripts/make_probe_ipas.py "${{ matrix.label }}" probes
+          python3 scripts/diagnose_ipa.py probes/PC-on-iPhone-probe-noappex.ipa | head -5
+          python3 scripts/diagnose_ipa.py probes/PC-on-iPhone-probe-nojit.ipa | head -5
+          for f in probes/*.ipa; do
+            echo "::notice::probe: $f ($(stat -c%s "$f") bytes)"
+            if [ -n "$RELEASE_TAG" ]; then
+              gh release upload "$RELEASE_TAG" "$f" -R "$GITHUB_REPOSITORY" --clobber
+            fi
+          done
 
       - name: Upload Artifact
         if: github.event_name != 'release'
