@@ -155,9 +155,9 @@ plist_op() {
 		add)   /usr/libexec/PlistBuddy -c "Add :$_key string $_value" "$_plist" ;;
 		esac
 	elif [ "$_op" = print ]; then
-		python3 "$BASEDIR/scripts/plist_helper.py" "$_op" "$_plist" "$_key"
+		python3 "$BASEDIR/plist_helper.py" "$_op" "$_plist" "$_key"
 	else
-		python3 "$BASEDIR/scripts/plist_helper.py" "$_op" "$_plist" "$_key" "$_value"
+		python3 "$BASEDIR/plist_helper.py" "$_op" "$_plist" "$_key" "$_value"
 	fi
 }
 
@@ -267,7 +267,7 @@ fake_sign() {
 	# -liconv (needed by the Rust pairing bridge) can make ld64 embed the
 	# build machine's absolute sysroot path into LC_LOAD_DYLIB. Point it back
 	# at the embedded framework before signing the main executable.
-	python3 "$BASEDIR/scripts/fix_dylib_paths.py" \
+	python3 "$BASEDIR/fix_dylib_paths.py" \
 		"$_output/Applications/$_name.app/$_name" \
 		"$_output/Applications/$_name.app/Frameworks" || return 1
 	if [ ! -z "${_fakeent}" ]; then
