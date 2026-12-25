@@ -510,6 +510,9 @@ jobs:
         if: matrix.path != matrix.label
         run: mv -v "out-${{ matrix.mode }}/${{ matrix.path }}" "${{ matrix.label }}"
 
+      - name: Diagnose IPA
+        run: python3 scripts/diagnose_ipa.py "${{ matrix.label }}"
+
       - name: Upload Artifact
         if: github.event_name != 'release'
         uses: actions/upload-artifact@v4
