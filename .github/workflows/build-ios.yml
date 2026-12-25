@@ -513,6 +513,16 @@ jobs:
       - name: Diagnose IPA
         run: python3 scripts/diagnose_ipa.py "${{ matrix.label }}"
 
+      - name: Compare with v0.7.0
+        if: matrix.mode == 'ipa'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download v0.7.0 -p PC-on-iPhone.ipa -R "$GITHUB_REPOSITORY" -O old.ipa
+          python3 scripts/diagnose_ipa.py old.ipa > /tmp/old.txt
+          python3 scripts/diagnose_ipa.py "${{ matrix.label }}" > /tmp/new.txt
+          diff -u /tmp/old.txt /tmp/new.txt || true
+
       - name: Upload Artifact
         if: github.event_name != 'release'
         uses: actions/upload-artifact@v4
