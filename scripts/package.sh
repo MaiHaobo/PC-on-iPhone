@@ -264,6 +264,12 @@ fake_sign() {
 	sign_bundles '*/Extensions/*.appex' || return 1
 	# Classic app extensions (the JIT helper) live in PlugIns, not Extensions.
 	sign_bundles '*/PlugIns/*.appex' || return 1
+	# -liconv (needed by the Rust pairing bridge) can make ld64 embed the
+	# build machine's absolute sysroot path into LC_LOAD_DYLIB. Point it back
+	# at the embedded framework before signing the main executable.
+	python3 "$BASEDIR/scripts/fix_dylib_paths.py" \
+		"$_output/Applications/$_name.app/$_name" \
+		"$_output/Applications/$_name.app/Frameworks" || return 1
 	if [ ! -z "${_fakeent}" ]; then
 		echo "  fakesign: $_output/Applications/$_name.app/$_name"
 		ldid -S${_fakeent} -I${_bundle_id} "$_output/Applications/$_name.app/$_name" || return 1

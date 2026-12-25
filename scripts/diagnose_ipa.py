@@ -80,10 +80,17 @@ def main(path):
             print(f"  rpaths={info.get('rpaths')}")
             for d in info.get("dylibs", []):
                 note = ""
-                if d.startswith("@rpath/"):
+                if d.startswith(("/Users/", "/home/", "/private/")):
+                    note = " ABSOLUTE-BUILD-PATH-BUG"
+                elif d.startswith("@rpath/"):
                     tail = d[len("@rpath/"):]
                     note = " OK" if f"{app}/Frameworks/{tail}" in names else " NOT-IN-FRAMEWORKS"
                 print(f"    dylib: {d}{note}")
+
+        iconv = f"{app}/Frameworks/iconv.2.framework/iconv.2"
+        if iconv in names:
+            with z.open(iconv) as f:
+                print(f"[iconv.2 LC_ID_DYLIB] {macho_info(f.read(64 * 1024)).get('id')}")
 
         for label, rel in [
             ("APP Info.plist", f"{app}/Info.plist"),
